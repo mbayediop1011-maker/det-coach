@@ -97,7 +97,10 @@ export async function run(ctx, items) {
     await waitNext(btn);
     const s = sel.range();
     const score = overlap(s, target);
-    results.highlight.push({ question: hl.question, answer: hl.answer, given: s ? tokens.slice(s[0], s[1] + 1).map(t => t.w).join(' ') : null, score });
+    const inter = s && target ? Math.max(0, Math.min(s[1], target[1]) - Math.max(s[0], target[0]) + 1) : 0;
+    const extra = s ? (s[1] - s[0] + 1) - inter : 0;
+    const missingW = target ? (target[1] - target[0] + 1) - inter : 0;
+    results.highlight.push({ question: hl.question, answer: hl.answer, given: s ? tokens.slice(s[0], s[1] + 1).map(t => t.w).join(' ') : null, score, extra, missingW });
   }
 
   // 5. Identify the Idea
@@ -117,6 +120,8 @@ export async function run(ctx, items) {
   if (ctx.aborted) return null;
   if (curStep != null) stepTimes.push({ step: STEP_NAMES[curStep] + (curStep === 3 ? ' 2' : curStep === 2 ? ' 1' : ''), sec: (performance.now() - stepStart) / 1000 });
   const leftSec = timeUp ? 0 : timer.remaining;
+  const tooLong = results.highlight.map((r, i) => ({ ...r, i })).filter(r => r.given && r.extra > 0);
+  const reminders0 = tooLong.length ? [`Surlignage plus long que la réponse : ${tooLong.map(r => `Highlight ${r.i + 1} +${r.extra} mot(s)`).join(', ')}.`] : [];
   const reminders = leftSec >= 120 ? [`Terminé avec ${Math.floor(leftSec / 60)} min ${String(Math.round(leftSec % 60)).padStart(2, '0')} s encore au chrono.`] : [];
 
   // Score : une question = un point (Highlight en crédit partiel), comme le guide 2026.
@@ -151,12 +156,12 @@ export async function run(ctx, items) {
     if (!r) missed.push(`- ${k} : non atteint (temps écoulé)`);
     else if (!r.ok) missed.push(`- ${k} : attendu « ${r.answer} », donné ${r.given ? '« ' + r.given + ' » (faux)' : 'vide'}`);
   }
-  results.highlight.forEach((r, i) => { if (r.score < 1) missed.push(`- Highlight ${i + 1} (${Math.round(r.score * 100)} %) : « ${r.question} » — attendu « ${r.answer} », sélection ${r.given ? '« ' + r.given + ' »' : 'vide'}`); });
+  results.highlight.forEach((r, i) => { if (r.score < 1) missed.push(`- Highlight ${i + 1} (${Math.round(r.score * 100)} %) : « ${r.question} » — attendu « ${r.answer} », sélection ${r.given ? '« ' + r.given + ' »' : 'vide'}${r.given ? ` (${r.extra} mot(s) en trop, ${r.missingW} manquant(s))` : ''}`); });
   return {
     durationMs: performance.now() - t0,
     score: { text: `${fmtNum(sum, sum % 1 ? 1 : 0)} / ${n} points (${fmtNum(p, 0)} %)`, pct: p / 100 },
     primary: p,
-    reminders,
+    reminders: [...reminders0, ...reminders],
     sections: [{ title: 'Score par type de question', body: md.join('\n') }, { title: 'Temps par étape', body: stepTimes.map(t => `- ${t.step} : ${fmtNum(t.sec, 0)} s`).join('\n') + `\n- Temps restant à la fin : ${Math.round(leftSec)} s` }, { title: 'Items ratés', body: missed.join('\n') || 'Aucun.' }],
     view,
   };

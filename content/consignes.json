@@ -9,166 +9,180 @@
       "3. Ni l'un ni l'autre → FAUX.",
       "La règle de fond : VRAI par défaut, FAUX en dernier recours."
     ],
-    "piege": "Le 24 novembre : 6/8 sur les mots inventés, mais 4/10 sur les mots RÉELS. Tu rejettes les vrais mots — et tu les rejettes vite. Tes six rejets ont pris en moyenne 1,51 seconde quand tes bonnes réponses en prenaient 2 à 3. Tu as déclaré « fragile » inventé en 1,27 seconde. En dessous de deux secondes, tu ne réponds pas : tu devines. Et tu as bouclé 18 mots en 41 secondes alors que tu disposais de 90 — rendre tôt ne rapporte rien."
+    "piege": "Le 24 novembre : 6/8 sur les mots inventés, mais 4/10 sur les mots RÉELS. Tes six rejets ont pris en moyenne 1,51 seconde quand tes bonnes réponses en prenaient 2 à 3. Tu as déclaré « fragile » inventé en 1,27 seconde. En dessous de deux secondes, tu ne réponds pas : tu devines."
   },
   "fill-in-the-blanks": {
     "format": "Une phrase avec un mot inachevé : tu vois le début, tu tapes les lettres manquantes. 20 secondes par question, 6 à 9 questions. L'orthographe doit être exacte.",
-    "mesure": "Ta capacité à trouver le mot par le SENS de la phrase. Et souvent, c'est le second sens d'un mot courant qui est testé : a lead (une piste), to grill somebody (cuisiner quelqu'un), to run low on (être bientôt à court de).",
+    "mesure": "Ta capacité à trouver le mot par le SENS. Souvent c'est le second sens d'un mot courant qui est testé : a lead (une piste), to grill somebody, to run low on.",
     "methode": [
-      "Lis la phrase entière avant d'écrire. Toujours. Le mot se devine par ce qui vient après autant que par ce qui précède.",
+      "Lis la phrase entière avant d'écrire. Le mot se devine par ce qui vient après autant que par ce qui précède.",
       "LA GRAMMAIRE TRANCHE, PAS LE COMPTE DE LETTRES. Quand deux mots rentrent dans les cases, regarde ce que la phrase exige : un pluriel, un verbe conjugué, un adjectif.",
-      "Compte les cases en vérification, jamais en méthode.",
-      "Tu as 20 secondes. Prends-les. Tu rends systématiquement en moins de la moitié du temps."
+      "Si le mot ressemble au français, fais-lui confiance.",
+      "Tu as 20 secondes par question. Prends-les."
     ],
-    "piege": "Ton erreur récurrente est l'appariement par longueur : « commotion » pour « companies » le 16 novembre (neuf lettres chacun, mais « several… have » exigeait un pluriel), « aim » pour « are » le 22. Et l'orthographe : « recommand » pour recommend."
+    "piege": "Le 26 novembre : « added » au lieu de « adapt » dans une phrase sur des espèces et des habitats. Le 16 : « commotion » pour « companies ». Le 22 : « aim » pour « are ». Trois fois le même réflexe — tu apparies par la forme au lieu de lire le sens."
   },
   "read-and-complete": {
-    "format": "Un passage de 70 à 100 mots dont un mot sur deux est amputé. 3 minutes.",
+    "format": "Un passage de 70 à 100 mots dont un mot sur deux est amputé : les premières lettres sont données, le reste en cases. 3 minutes.",
     "mesure": "Pas ton vocabulaire : ta capacité à prédire le mot à partir du sens de la phrase.",
     "methode": [
-      "Deux passes. Première passe, 90 secondes : tu ne remplis que ce qui vient en moins de 3 secondes.",
-      "Deuxième passe, 90 secondes : tu reprends les cases restantes, les plus courtes d'abord.",
-      "Un mot facile et un mot difficile valent un point chacun.",
+      "DEUX PASSES. Passe 1, 90 secondes : tu ne remplis que ce qui vient en moins de 3 secondes, et tu commences par LES CASES LES PLUS COURTES du texte, pas par le début.",
+      "Passe 2, 90 secondes : les cases restantes, les plus courtes d'abord.",
+      "Un mot facile et un mot difficile valent un point chacun. Tant qu'il reste des points à trois secondes, n'en dépense pas trente sur un autre.",
       "Une case = une lettre. Si le compte ne tombe pas juste, le mot est faux."
     ],
-    "piege": "Tu laisses des mots faciles vides en fin de texte parce que tu t'es attardé sur un mot dur au début."
+    "piege": "Le 22 novembre tu as laissé vides « few » (f + 2 lettres) et « in » (i + 1 lettre) — les deux mots les moins chers du texte. Les quatre points qui te séparaient de l'objectif étaient dans ces cases-là."
   },
   "interactive-reading": {
-    "format": "Un passage long suivi de cinq étapes : compléter des phrases (mots à choisir dans une liste), choisir la phrase manquante, surligner la réponse dans le texte, identifier l'idée principale, titrer le passage. 7 à 8 minutes par texte.",
-    "mesure": "Ta compréhension globale, pas ta vitesse de lecture. Les deux dernières étapes valent autant que les trois premières.",
+    "format": "Un passage long suivi de cinq étapes : compléter des phrases, choisir la phrase manquante, surligner la réponse, identifier l'idée principale, titrer le passage. 7 à 8 minutes.",
+    "mesure": "Ta compréhension globale. Les deux dernières étapes valent autant que les trois premières.",
     "methode": [
-      "Lis le passage une fois en entier AVANT de répondre à quoi que ce soit. Les étapes 4 et 5 portent sur l'ensemble.",
-      "Pour Highlight the Answer : la réponse est dans le texte, mot pour mot. Ne reformule pas, ne cherche pas la phrase « intelligente » — surligne celle qui répond.",
-      "Pour Identify the Idea : l'idée principale est presque toujours dans la première ou la dernière phrase du passage.",
-      "Pour Title the Passage : un titre couvre TOUT le texte. Si ton titre ne décrit qu'un paragraphe, il est faux.",
-      "Tu as 7 à 8 minutes. C'est long. Relis avant de valider."
+      "Lis le passage une fois en entier AVANT de répondre à quoi que ce soit.",
+      "HIGHLIGHT : le mot interrogatif commande. WHY → un motif. HOW → un moyen. WHAT → une chose. WHO → une personne.",
+      "HIGHLIGHT : surligne le MINIMUM. Chaque mot en trop coûte des points. Tu commences où la réponse commence, tu t'arrêtes où elle s'arrête.",
+      "Après avoir surligné, relis la question et vérifie que ta sélection répond à CE mot-là.",
+      "IDENTIFY THE IDEA : l'idée principale est presque toujours dans la première ou la dernière phrase. TITLE : un titre couvre TOUT le texte."
     ],
-    "piege": "Tu lis vite et tu réponds vite. Sur ce type-là, la vitesse ne rapporte rien : seules les bonnes réponses comptent, et tu as le temps."
+    "piege": "Le 26 novembre : « Why did customers come? » → tu as surligné le passage sur le journaliste, qui dit COMMENT ils ont appris, pas POURQUOI ils sont venus. 0 sur 2, répondu en 15 secondes, avec 2 min 11 s encore au chrono."
   },
   "listen-and-type": {
     "format": "Une phrase dictée, jusqu'à 20 mots. Trois écoutes maximum, à ton choix. 60 secondes pour écrire.",
     "mesure": "Ta perception des frontières de mots sous contrainte de temps. Chaque mot exact compte.",
     "methode": [
-      "Écris PENDANT l'audio, dès la première écoute. Attendre la fin pour commencer te coûte la moitié de la phrase — mesuré le 17 novembre.",
-      "Prends tes trois écoutes, toujours, même si tu crois avoir fini après deux. Elles sont gratuites et tu ne récupères rien en rendant tôt.",
-      "Pose les mots porteurs d'abord, remplis les petits mots entre eux ensuite.",
-      "Écris les nombres en lettres : five o'clock, jamais 5 o'clock.",
-      "Relis ton orthographe avant de valider. Un mot bien entendu mais mal écrit est compté faux."
+      "Écris PENDANT l'audio, dès la première écoute. Attendre la fin te coûte la moitié de la phrase.",
+      "Prends tes trois écoutes, toujours, même si tu crois avoir fini après deux.",
+      "Pose les mots porteurs d'abord, remplis les petits mots ensuite.",
+      "Les nombres en lettres : five o'clock, jamais 5 o'clock.",
+      "Relis ton orthographe avant de valider."
     ],
-    "piege": "Trois choses mesurées. Les mots-outils collés — at, about, a lot, worth — qui représentaient sept de tes neuf omissions le 22 novembre. Tes prépositions, surtout ON : cut down ON sugar, cut back ON clothes. Et l'orthographe que le français écrit à ta place : trafic → traffic, afer → after, recommand → recommend."
+    "piege": "Deux familles. Les mots-outils collés — at, about, a lot, worth — sept de tes neuf omissions du 22 novembre. Et les terminaisons : le -S de la 3e personne, le -S du pluriel, le -ED du passé, ratés quatre fois en cinq phrases le 24."
   },
   "interactive-listening": {
-    "format": "Trois tâches sur un même scénario. Listen and Complete (un audio réécoutable à volonté, 3 ou 4 phrases à compléter) et Listen and Respond (une conversation de 5 ou 6 répliques, tu choisis la meilleure réponse à chaque fois) PARTAGENT 6 min 30. Puis Summarize the Conversation, avec un chronomètre SÉPARÉ de 75 secondes. Le temps non utilisé NE se reporte PAS.",
-    "mesure": "Ta compréhension d'un échange, et ta capacité à le restituer en quatre phrases.",
+    "format": "Trois tâches sur un même scénario. Listen and Complete (audio réécoutable à volonté) et Listen and Respond (5 ou 6 répliques) PARTAGENT 6 min 30. Puis Summarize the Conversation, chronomètre SÉPARÉ de 75 secondes. Le temps ne se reporte pas.",
+    "mesure": "Ta compréhension d'un échange et ta capacité à le restituer.",
     "methode": [
-      "Listen and Complete : l'audio est réécoutable autant que tu veux. Réécoute. C'est gratuit.",
-      "Listen and Respond : tu choisis la réplique la plus NATURELLE, pas la plus complète. Une réponse courte et pertinente bat une réponse longue et hors sujet.",
-      "Garde en tête, pendant toute la conversation : QUI veut QUOI, et sur QUOI ils finissent par s'entendre. C'est ce qu'on te demandera à la fin.",
-      "Les 75 secondes du résumé sont à part. Tu ne peux pas les augmenter en allant vite avant."
+      "Listen and Complete : réécoute autant que tu veux, c'est gratuit.",
+      "Listen and Respond : choisis la réplique la plus NATURELLE, pas la plus complète.",
+      "Pendant toute la conversation, retiens DEUX choses seulement : ce que j'ai demandé, et comment ça s'est fini. C'est tout ce qu'il faut pour le résumé.",
+      "Les deux conversations portent toujours sur la vie universitaire."
     ],
-    "piege": "Pendant trois semaines je t'ai donné un budget faux — un chronomètre unique de 5 minutes avec report du temps. C'est faux : 6 min 30 partagées, puis 75 secondes à part. Les deux conversations portent toujours sur la vie universitaire : une prof-étudiant, une étudiant-étudiant."
+    "piege": "Les 75 secondes du résumé sont à part et ne s'allongent pas si tu vas vite avant."
   },
   "summarize-the-conversation": {
-    "format": "Tu résumes par écrit la conversation que tu viens d'entendre. 75 secondes, chronomètre séparé. Le temps des deux tâches précédentes NE se reporte PAS.",
-    "mesure": "Ta capacité à restituer le fond d'un échange, pas ton style. Quatre phrases suffisent.",
+    "format": "Tu résumes par écrit la conversation. 75 secondes, chronomètre séparé.",
+    "mesure": "Restituer le fond en deux phrases. Pas ton style.",
     "methode": [
-      "Première personne. Tu étais dans la conversation : I told him that…, We agreed that…",
-      "Phrase 1 — le fond : qui voulait quoi. Si tu n'écris qu'une seule phrase, c'est celle-là.",
-      "Phrase 2 — He said that… : ce que l'autre a dit.",
-      "Phrase 3 — I told him that… : ce que tu as répondu.",
-      "Phrase 4 — In the end, we agreed that… : l'issue."
+      "DEUX PHRASES, pas quatre. Ton débit à l'écrit est de 17 à 20 mots/minute : ton plafond en 75 secondes est de 25 mots.",
+      "PHRASE 1 : I asked [qui] to [quoi].",
+      "PHRASE 2 : In the end, he/she agreed to [quoi].",
+      "PHRASE 3, seulement si les doigts vont vite : He also asked me to [quoi].",
+      "TU TAPES À LA PREMIÈRE SECONDE. Les trois premiers mots sont toujours « I asked [nom] ». Aucune réflexion.",
+      "Tous les verbes en -ed : asked, agreed, said."
     ],
-    "piege": "75 secondes, c'est quatre phrases, pas cinq. Tu commences toujours par planter le décor et tu arrives au fond trop tard. Ici, si tu ne commences pas par le fond, tu n'y arriveras jamais."
+    "piege": "Le 26 novembre : 16 mots, coupé en plein milieu. 9,3 secondes avant le premier mot et une pause de 10 secondes au milieu — un quart du temps à ne rien écrire."
   },
   "dictee-longue": {
-    "format": "Dix phrases par séance, lues à vitesse de conversation réelle. La longueur dépend du niveau : niveau 1 = 6 à 8 mots, niveau 2 = 9 à 11, niveau 3 = 12 à 16. Exactement deux écoutes, imposées. Le texte ne s'affiche qu'à la fin.",
-    "mesure": "Ton pourcentage de mots justes AU PREMIER PASSAGE. Pas le nombre de phrases exactes — une phrase de quatorze mots comptée fausse pour un seul mot ne mesure rien.",
+    "format": "Dix phrases à vitesse de conversation réelle. Niveau 1 : 6 à 8 mots. Niveau 2 : 9 à 11. Niveau 3 : 12 à 16. Deux écoutes imposées. Exercice d'entraînement, pas une épreuve du test.",
+    "mesure": "Ton pourcentage de mots justes AU PREMIER PASSAGE.",
     "methode": [
-      "Écris PENDANT l'audio, pas après. Personne ne retient quatorze mots avant d'en taper un seul.",
-      "Première écoute : tu tapes au fil de ce que tu entends, même en désordre, même incomplet. Deuxième écoute : tu complètes et tu corriges.",
-      "Pose d'abord les mots porteurs, puis remplis les petits mots entre eux. Une phrase anglaise se reconstruit par le squelette, pas de gauche à droite.",
-      "Écris les nombres en lettres : five o'clock, jamais 5 o'clock.",
-      "Relis ton orthographe avant de valider. Un mot bien entendu mais mal écrit est compté faux."
+      "Écris PENDANT l'audio, pas après.",
+      "Première écoute : tape au fil, même en désordre. Deuxième écoute : complète et corrige.",
+      "Pose les mots porteurs d'abord.",
+      "Les nombres en lettres.",
+      "Relis ton orthographe."
     ],
-    "piege": "Trois choses, toutes mesurées le 17 novembre. Tes frontières de mots : tu cherches 'want' et 'to' quand le locuteur a dit 'wanna'. Tes prépositions, surtout ON : cut down ON sugar, cut back ON clothes, rules FOR transport. Et ton orthographe sous pression : trafic, afer, prodcut, wether."
+    "piege": "Tes frontières de mots (wanna, hafta), tes prépositions — surtout ON — et l'orthographe que le français écrit à ta place : trafic, afer, prodcut, recommand."
   },
   "write-about-the-photo": {
     "format": "Une photo. 60 secondes. Aucune préparation.",
-    "mesure": "Ton nombre de mots en 60 secondes. Objectif 55.",
+    "mesure": "Ton nombre de mots et ta précision. Ton plafond physique de frappe est de 26 mots/minute : en 60 secondes, 25 mots bien écrits valent mieux que 30 bâclés.",
     "methode": [
-      "Trois phrases obligatoires, deux en réserve. Tu ne coches pas une liste : tu ne dois jamais t'arrêter d'écrire, et les phrases 4 et 5 sont là pour ça.",
-      "1. OBLIGATOIRE — The photo depicts a man harvesting a field. Sujet + participe en -ing, JAMAIS « who is » : la relative coûte deux mots et fait écrire des phrases bancales.",
-      "2. OBLIGATOIRE — In the foreground, there is… / there are… C'est la structure la plus rapide de l'anglais pour poser un décor.",
-      "3. OBLIGATOIRE — In the background, I can see… Si foreground/background te fait hésiter, prends On the left… / On the right… / Behind them… : ça vaut autant et ça ne coûte aucune seconde.",
-      "4. RÉSERVE — The colours are mostly… 5. RÉSERVE — It looks like… / They seem…",
-      "SI LE VERBE NE VIENT PAS EN DEUX SECONDES, prends un générique et avance : is busy with… / is working on… / is taking care of… / is dealing with… Un générique vaut mieux qu'un mot inventé et ne coûte pas quinze secondes."
+      "Trois phrases obligatoires, deux en réserve. Tu ne t'arrêtes jamais d'écrire.",
+      "1. The photo depicts a man harvesting a field. Sujet + participe en -ing, JAMAIS « who is ».",
+      "2. In the foreground, there is… / there are…",
+      "3. In the background, I can see… Si foreground/background te fait hésiter : On the left… / On the right… / Behind them…",
+      "4. The colours are mostly… 5. It looks like… / They seem…",
+      "SI LE VERBE NE VIENT PAS EN DEUX SECONDES : is working on… / is busy with… / is taking care of…"
     ],
-    "piege": "Ton goulot est le verbe principal. Le 24 novembre : « surfing » est venu tout de suite → 25 mots ; « harvesting » n'est pas venu → tu as écrit « harving » et la phrase s'est arrêtée net. Surveille aussi : it LOOKS like, jamais « it's look like » (deux fois le 24 nov.), et « a motorbike », pas « a moto »."
+    "piege": "Ton goulot est le verbe principal. « surfing » est venu → 25 mots ; « harvesting » n'est pas venu → tu as écrit « harving » et la phrase s'est arrêtée net. Et : it LOOKS like, jamais « it's look like ». A motorbike, pas « a moto »."
   },
   "interactive-writing": {
-    "format": "Un sujet. Jusqu'à 30 secondes pour lire et réfléchir, puis 5 minutes d'écriture. Ensuite une deuxième question sur le même sujet, 3 minutes, sans préparation. Ta première réponse reste visible pendant la deuxième.",
-    "mesure": "Ton nombre de mots, ta structure, et la variété de ton vocabulaire.",
+    "format": "Un sujet. 30 secondes pour lire, puis 5 minutes d'écriture. Ensuite une deuxième question sur le même sujet, 3 minutes, sans préparation. Ta première réponse reste visible.",
+    "mesure": "Ton nombre de mots, ta structure, ta variété lexicale — et ton taux de fautes.",
     "methode": [
-      "Ossature B, sans réfléchir : réponse directe à la question / point + exemple / point + exemple / conclusion.",
-      "Les six connecteurs, dans cet ordre : rien · First of all, · For example, · In addition, · However, · Overall,",
-      "La deuxième question porte sur le même sujet : garde un argument en réserve pendant la première partie.",
-      "Écris jusqu'à la dernière seconde des 5 minutes. Puis des 3 minutes."
+      "LES 30 SECONDES DÉCIDENT TOUT LE CONTENU : ta réponse en une phrase, tes deux exemples, ta conclusion. Ensuite tu tapes sans plus réfléchir.",
+      "Ossature B : réponse directe / First of all + exemple / In addition + exemple / However / Overall.",
+      "Chaque connecteur UNE SEULE FOIS. Six disponibles : First of all, For example, In addition, However, As a result, Overall.",
+      "Un exemple concret par point : une date, un lieu, un chiffre, un nom propre. Tes histoires A et B sont faites pour ça.",
+      "Garde un argument en réserve pour la deuxième question.",
+      "LES DIX DERNIÈRES SECONDES : TU RELIS. Huit fautes te coûtent plus que vingt mots de plus."
     ],
-    "piege": "La répétition lexicale te coûte plus que les fautes : « product » dix fois le 20 novembre, « a lot of » sept fois, « alone » sept fois. Si un mot est déjà sorti deux fois, cherche un remplaçant avant de l'écrire une troisième. Et tiens le passé jusqu'au bout quand tu racontes."
+    "piege": "Le 28 novembre : « For exemple » quatre fois — c'est EXAMPLE avec un A. « the capacity's brain » au lieu de « the brain's capacity ». « focused about » au lieu de « focused ON ». Et « reading » cinq fois en 85 mots : le pronom « it » règle la moitié des répétitions."
   },
   "writing-sample": {
-    "format": "Un sujet ouvert. Jusqu'à 30 secondes pour lire, puis jusqu'à 5 minutes pour écrire.",
-    "mesure": "Ton nombre de mots en 5 minutes, ta structure et ta variété lexicale. Objectif 200 mots.",
+    "format": "Un sujet ouvert. 30 secondes pour lire, puis 5 minutes pour écrire.",
+    "mesure": "Ton nombre de mots, ta structure, ta variété lexicale et ton taux de fautes.",
     "methode": [
-      "Ossature B : réponse directe / point + exemple / point + exemple / conclusion.",
-      "Un exemple CONCRET par point : une date, un lieu, un chiffre, un nom propre. Le flou est ce qui te fait répéter les mêmes mots.",
-      "Tu peux puiser dans tes quatre histoires préparées — elles sont faites pour ça.",
-      "Jamais de « something » : a kind of… / some sort of… / something you use to…",
-      "Écris jusqu'à la dernière seconde."
+      "LES 30 SECONDES DÉCIDENT TOUT LE CONTENU. Ensuite, les doigts.",
+      "Ossature B : réponse directe / First of all + exemple / In addition + exemple / However / Overall.",
+      "Un exemple concret par point. Tes histoires A et B sont disponibles.",
+      "Jamais « something » : a kind of… / some sort of… / something you use to…",
+      "Tiens le passé jusqu'au bout quand tu racontes. À l'écrit tu as le temps de vérifier.",
+      "LES DIX DERNIÈRES SECONDES : TU RELIS."
     ],
-    "piege": "Tes trois défauts mesurés à l'écrit : le passé qui lâche au milieu du récit, le même mot répété, et les prépositions — surtout ON."
+    "piege": "Le 28 novembre : 8 fautes sur 64 mots, dont le nom de ton propre pays. Ton plafond de frappe est de 26 mots/minute — tu ne peux pas gagner sur la longueur, donc tu gagnes sur la précision et la structure."
   },
   "speak-about-the-photo": {
     "format": "Une photo. 20 secondes de préparation, puis 90 secondes de parole.",
-    "mesure": "Ton nombre de mots en 90 secondes, et le temps mort — délai avant le premier mot, silences de plus d'une seconde.",
+    "mesure": "Ton nombre de mots et ton temps mort — délai avant le premier mot, silences de plus d'une seconde.",
     "methode": [
-      "PENDANT LES 20 SECONDES DE PRÉPARATION, cherche UNIQUEMENT le verbe principal. Rien d'autre. C'est lui qui te bloque. Si tu l'as, le reste suit.",
-      "TA PREMIÈRE PHRASE PART À LA PREMIÈRE SECONDE. « The photo depicts… » est une formule fixe, elle ne demande aucune réflexion.",
-      "Déroule l'ossature : The photo depicts [qqn] [verbe]-ing… / In the foreground, there is… / In the background, I can see… / The colours are mostly… / It looks like…",
-      "Si le verbe ne vient pas en deux secondes : is working on… / is busy with… / is taking care of… Un générique vaut mieux qu'un silence.",
-      "QUAND TU ES À COURT, DESCENDS D'UN CRAN : un vêtement, une couleur, une expression de visage, un objet sur la table. Ne recycle jamais une phrase déjà dite.",
-      "Jamais « So that's all ». Tu finis sur « And that's why… » ou tu t'arrêtes en silence."
+      "PENDANT LES 20 SECONDES, cherche UNIQUEMENT le verbe principal. Rien d'autre.",
+      "TA PREMIÈRE PHRASE PART À LA PREMIÈRE SECONDE. « The photo depicts… » ne demande aucune réflexion.",
+      "Même ossature qu'à l'écrit, mais les phrases 4 et 5 ne sont plus en réserve : tu les diras.",
+      "Si le verbe ne vient pas en deux secondes : is working on… / is busy with…",
+      "QUAND TU ES À COURT, DESCENDS D'UN CRAN : un vêtement, une couleur, un objet. Ne recycle jamais une phrase déjà dite.",
+      "TU NE TE CORRIGES JAMAIS. Si tu te trompes de temps, tu continues.",
+      "Jamais « So that's all »."
     ],
-    "piege": "Le 24 novembre : 93 mots, mais 4,8 secondes avant le premier mot et 11,5 secondes de silences — 16 secondes de temps mort, soit une vingtaine de mots perdus. Et les vingt dernières secondes tournaient en boucle sur « look like winter, not winter, look like winter » alors qu'il y avait un échiquier devant toi à décrire."
+    "piege": "Le 24 novembre : 93 mots, mais 4,8 secondes avant le premier mot et 11,5 secondes de silences. Et les vingt dernières secondes tournaient en boucle sur « look like winter, not winter » alors qu'il y avait un échiquier devant toi à décrire."
   },
   "read-then-speak": {
-    "format": "Un sujet écrit avec deux ou trois sous-questions. 20 secondes de préparation, puis 90 secondes de réponse orale. Le sujet reste affiché.",
-    "mesure": "Ton nombre de mots en 90 secondes, et le temps mort — délai avant le premier mot, silences de plus d'une seconde.",
+    "format": "Un sujet écrit avec deux ou trois sous-questions. 20 secondes de préparation, puis 90 secondes. Le sujet reste affiché.",
+    "mesure": "Ton nombre de mots et ton temps mort.",
     "methode": [
-      "PENDANT LES 20 SECONDES, choisis laquelle de tes quatre histoires tu vas utiliser. Rien d'autre.",
-      "TA PREMIÈRE PHRASE PART À LA PREMIÈRE SECONDE : réponds directement à la question posée, avant tout développement.",
-      "Traite les sous-questions dans l'ordre. Elles sont ta structure, tu n'as pas à en inventer une.",
+      "PENDANT LES 20 SECONDES, choisis laquelle de tes histoires tu vas utiliser. A pour le travail et l'équipe, B pour le voyage et l'imprévu. Rien d'autre.",
+      "TA PREMIÈRE PHRASE PART À LA PREMIÈRE SECONDE : réponds directement à la question.",
+      "Traite les sous-questions dans l'ordre. Elles sont ta structure.",
       "Le sujet reste à l'écran : relis-le si tu perds le fil, c'est gratuit.",
-      "Jamais « So that's all ». Tu finis sur « And that's why… » ou tu t'arrêtes en silence."
+      "TU NE TE CORRIGES JAMAIS.",
+      "Jamais « So that's all »."
     ],
-    "piege": "Le 12 novembre : 83 mots en 80 secondes, soit 62 mots/minute, et tu t'es arrêté avant la fin. Ton débit en rafale courte monte à 103 — ce n'est pas la vitesse qui te manque, c'est la matière. D'où les histoires."
+    "piege": "Le 26 novembre, la question était « Describe a time when you worked as part of a team » — c'est exactement ton histoire A, écrite et corrigée six jours plus tôt. Tu as improvisé à la place : aucune date, aucun nom propre, aucun chiffre. Tes 20 secondes servent à SORTIR UNE HISTOIRE DU TIROIR, pas à en construire une."
   },
   "interactive-speaking": {
-    "format": "6 à 8 questions réparties sur DEUX thèmes (3 ou 4 par thème), 35 secondes chacune. La question est posée à l'oral et entendue UNE SEULE FOIS. Le chrono démarre quand le personnage a fini de parler, et il faut cliquer pour enregistrer.",
-    "mesure": "Ton nombre de mots par réponse, et ta régularité d'une question à l'autre.",
+    "format": "6 à 8 questions sur DEUX thèmes (3 ou 4 par thème), 35 secondes chacune. La question est posée à l'oral et entendue UNE SEULE FOIS. Le chrono démarre quand le personnage a fini.",
+    "mesure": "Ton nombre de mots par réponse et ta régularité d'une question à l'autre.",
     "methode": [
-      "La question n'est dite qu'une fois : écoute-la en entier avant de commencer à formuler quoi que ce soit.",
-      "35 secondes = environ 60 mots = trois phrases. Réponse directe, une raison, un exemple. Pas plus.",
+      "Écoute la question EN ENTIER avant de formuler quoi que ce soit. Elle n'est dite qu'une fois.",
+      "35 secondes = 50 mots = trois phrases : réponse directe, une raison, UN EXEMPLE.",
       "Commence par répondre, pas par introduire. « I prefer travelling alone » avant tout le reste.",
-      "Tes quatre histoires doivent couvrir DEUX domaines, parce que le test pose deux thèmes.",
-      "Ne t'arrête pas avant la fin des 35 secondes."
+      "L'EXEMPLE EST OBLIGATOIRE. C'est lui qui remplit les vingt dernières secondes.",
+      "QUESTION ABSTRAITE OU SUR L'AVENIR : nomme UNE chose concrète, puis explique pourquoi. « The biggest challenge will be water. In Senegal, … » Tu n'as pas besoin d'une vision du monde, tu as besoin d'un mot.",
+      "TU NE TE CORRIGES JAMAIS. Tu parles jusqu'à la dernière seconde."
     ],
-    "piege": "C'est ton meilleur exercice : 88 à 103 mots/minute mesurés le 12 novembre. Ton débit n'est pas en cause. Le risque ici est l'inverse : tu finis trop tôt parce que tu as dit l'essentiel en quinze secondes. Ajoute toujours un exemple."
+    "piege": "Le 26 novembre : tu es monté à 117 mots/minute — c'est ton meilleur débit du test. Mais tu t'arrêtes deux à trois secondes avant la fin de chaque créneau, et la question 8, abstraite, est tombée à 12 mots. Et « I think » quatre fois dans ta meilleure réponse : In my opinion, To me, I'd say, Personally."
   },
   "speaking-sample": {
-    "format": "",
-    "mesure": "",
-    "methode": [],
-    "piege": ""
+    "format": "Un sujet ouvert avec sous-questions. Jusqu'à 30 secondes pour lire, puis 3 MINUTES de réponse orale. Le sujet reste affiché.",
+    "mesure": "Ton nombre de mots sur 3 minutes, ton débit, et surtout ta capacité à TENIR. C'est la plus longue prise de parole du test.",
+    "methode": [
+      "PENDANT LES 30 SECONDES, choisis ton histoire. A pour le travail et l'équipe, B pour le voyage et l'imprévu, C et D selon le sujet.",
+      "TA PREMIÈRE PHRASE PART À LA PREMIÈRE SECONDE : réponds directement avant tout développement.",
+      "Traite les sous-questions dans l'ordre. Elles sont ta structure : tu n'as pas à en inventer une.",
+      "TROIS MINUTES, C'EST LONG. Quand tu arrives au bout de ton histoire, DESCENDS D'UN CRAN : les détails concrets — une date, un chiffre, un nom, ce que tu as ressenti, ce que tu ferais différemment aujourd'hui.",
+      "TU NE TE CORRIGES JAMAIS. Reprendre coûte plus cher que l'erreur : la fluidité est notée, un -ed manquant presque pas.",
+      "Jamais « So that's all ». Tu finis sur « And that's why… » ou tu t'arrêtes en silence."
+    ],
+    "piege": "C'est ici que tes idées s'épuisent. Le 9 novembre : 302 mots en 5 minutes, soit 57 mots/minute, alors que tu tiens 117 sur des rafales de 35 secondes. Ton débit n'est pas en cause — c'est la matière qui manque au bout de deux minutes. D'où les quatre histoires préparées."
   }
 }

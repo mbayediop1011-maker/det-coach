@@ -40,6 +40,8 @@ export async function run(ctx, items) {
   const reminders = [];
   const lastThird = graded.slice(Math.floor(total * 2 / 3));
   const emptyEnd = lastThird.filter(g => g.status === 'empty').length;
+  const shortEmpty = empty.filter(g => g.total <= 2);
+  if (shortEmpty.length) reminders.push(`${shortEmpty.length} mot(s) court(s) (1 ou 2 lettres manquantes) laissé(s) vide(s) : ${shortEmpty.map(g => g.word).join(', ')}.`);
   if (empty.length && remaining > 5) reminders.push(`${empty.length} case(s) laissée(s) vide(s) alors qu'il restait ${Math.round(remaining)} s au chrono.`);
   else if (emptyEnd >= 2 && emptyEnd >= empty.length * 0.6) reminders.push(`${emptyEnd} mot(s) vide(s) dans le dernier tiers du texte : le chrono s'est arrêté avant la fin.`);
 

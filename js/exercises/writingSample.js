@@ -1,5 +1,5 @@
 // Writing Sample — jusqu'à 30 s pour lire, puis jusqu'à 5 min. (Guide 2026 §4.7)
-import { h, fmtNum, prepPhase, writePhase, writingMetricsView, writingReportLines, writingClaudeMeasures } from './common.js';
+import { h, fmtNum, prepPhase, writePhase, writingMetricsView, writingReportLines, writingClaudeMeasures, connectorLine, repeatedConnectors } from './common.js';
 
 export async function run(ctx, items) {
   const item = items[0];
@@ -16,6 +16,8 @@ export async function run(ctx, items) {
   const w = await writePhase(ctx, area, 300, { tall: true });
   if (ctx.aborted) return null;
   const reminders = w.unusedSec >= 10 ? [`Validé avec ${Math.round(w.unusedSec)} s inutilisées.`] : [];
+  const rep = repeatedConnectors(w.text);
+  if (rep.length) reminders.push(`Connecteur employé plus d'une fois : ${rep.map(c => `${c.name} ×${c.n}`).join(', ')}.`);
   return {
     durationMs: performance.now() - t0,
     score: { text: `${w.words} mots · ${fmtNum(w.wpm)} mots/min`, pct: null },
@@ -23,6 +25,7 @@ export async function run(ctx, items) {
     reminders,
     sections: [
       { title: 'Sujet', body: `- ${item.prompt}\n- Temps de lecture utilisé : ${fmtNum(prep, 1)} s sur 30 s` },
+      { title: 'Connecteurs', body: `- ${connectorLine(w.text)}` },
       { title: 'Rédaction', body: writingReportLines(w) },
     ],
     view: writingMetricsView(w, { title: item.prompt }),

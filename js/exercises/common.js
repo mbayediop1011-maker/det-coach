@@ -276,6 +276,18 @@ export function oralClaudeMeasures(m) {
 - ${m.words ?? '?'} mots reconnus, ${m.wpmTotal == null ? '?' : fmtNum(m.wpmTotal)} mots/min (total), ${m.wpmSpeech == null ? '?' : fmtNum(m.wpmSpeech)} mots/min (parole effective)`;
 }
 
+// ---------- Connecteurs de l'ossature B : chacun une seule fois ----------
+const CONNECTORS = [['First of all', /\bfirst of all\b/gi], ['For example', /\bfor ex[ae]mple\b/gi], ['In addition', /\bin addition\b/gi], ['However', /\bhowever\b/gi], ['As a result', /\bas a result\b/gi], ['Overall', /\boverall\b/gi]];
+export function connectorCounts(text) {
+  return CONNECTORS.map(([name, re]) => ({ name, n: (String(text).match(re) || []).length }));
+}
+export function connectorLine(text) {
+  return connectorCounts(text).map(c => `${c.name} ×${c.n}`).join(' · ');
+}
+export function repeatedConnectors(text) {
+  return connectorCounts(text).filter(c => c.n > 1);
+}
+
 // ---------- Rédaction chronométrée ----------
 export async function writePhase(ctx, area, seconds, { label = 'Temps restant', tall = false, placeholder = 'Écris ta réponse en anglais…', above = null, canSubmitEarly = true } = {}) {
   const t = new Timer({ seconds, label });

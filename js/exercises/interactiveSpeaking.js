@@ -40,8 +40,11 @@ export async function run(ctx, items) {
   const known = perAnswer.filter(x => x != null);
   const sd = known.length > 1 ? Math.sqrt(known.reduce((s2, x) => s2 + (x - known.reduce((a, b) => a + b, 0) / known.length) ** 2, 0) / known.length) : null;
   const reminders = [];
-  const early = answers.filter(a => a.m && !a.m.skipped && a.m.unusedSec >= 10);
-  if (early.length) reminders.push(`${early.length} réponse(s) arrêtée(s) avec 10 s ou plus encore au compteur.`);
+  const early = answers.filter(a => a.m && !a.m.skipped && a.m.unusedSec >= 2);
+  if (early.length) reminders.push(`${early.length} réponse(s) arrêtée(s) avec 2 s ou plus encore au compteur (${early.map(a => Math.round(a.m.unusedSec) + ' s').join(', ')}).`);
+  const thinks = answers.map(a => (a.m && a.m.transcript ? (a.m.transcript.match(/\bi think\b/gi) || []).length : 0));
+  const manyThink = thinks.filter(n => n >= 2).length;
+  if (manyThink) reminders.push(`« I think » employé 2 fois ou plus dans ${manyThink} réponse(s).`);
   const notRec = answers.filter(a => !a.m || a.m.skipped).length;
   if (notRec) reminders.push(`${notRec} question(s) sans enregistrement (clic sur « enregistrer » non fait à temps).`);
 
@@ -51,7 +54,7 @@ export async function run(ctx, items) {
     primary: avg == null ? null : Math.round(avg * 10) / 10,
     reminders,
     sections: [
-      { title: 'Régularité', body: `- Mots par réponse : ${perAnswer.map(x => x == null ? '—' : x).join(', ')}${known.length ? ` · min ${Math.min(...known)} · max ${Math.max(...known)}` : ''}${sd == null ? '' : ` · écart-type ${fmtNum(sd, 1)}`}\n- Temps non utilisé par réponse : ${answers.map(a => a.m && !a.m.skipped ? Math.round(a.m.unusedSec) + ' s' : '—').join(', ')}` },
+      { title: 'Régularité', body: `- « I think » par réponse : ${thinks.join(', ')}\n- Mots par réponse : ${perAnswer.map(x => x == null ? '—' : x).join(', ')}${known.length ? ` · min ${Math.min(...known)} · max ${Math.max(...known)}` : ''}${sd == null ? '' : ` · écart-type ${fmtNum(sd, 1)}`}\n- Temps non utilisé par réponse : ${answers.map(a => a.m && !a.m.skipped ? Math.round(a.m.unusedSec) + ' s' : '—').join(', ')}` },
       ...answers.map((a, i) => ({ title: `Question ${i + 1} — ${a.topic}`, body: `- Question : ${a.q}\n${oralReportLines(a.m)}` })),
     ],
     audio: answers.filter(a => a.m && a.m.recId).map((a, i) => ({ recId: a.m.recId, label: `Question ${i + 1}` })),
