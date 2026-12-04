@@ -3,14 +3,16 @@ import { h, icon, toast, fmtDate, fmtNum, copyText, downloadText, isTyping, mdIn
 import { EXERCISES, SKILLS, byId, loadItems, loadConsignes, loadObjectifs, objectiveOf, ORAL } from './registry.js';
 import { db, getPref, setPref, saveSession, allSessions, sessionsOf, recordingBlob, unfinishedRecordings, finishRecording, askPersistence } from './db.js';
 import { pickItems, markServed, seenCount } from './rotation.js';
-import { buildReport, combineReports, fmtDuration } from './report.js';
+import { buildReport, combineReports, fmtDuration, ORAL_NOTE } from './report.js';
 import { lineChart } from './charts.js';
 import { claudeButton } from './claude.js';
 import { Recorder, analyzeSpeech, vuMeter, micSupported, releaseMic, getThreshold, DEFAULT_THRESHOLD } from './audio.js';
 import { speak, cancelSpeech, pickVoices, voicesReady, getRate, setRate, ttsSupported, srSupported, unlockSpeech } from './speech.js';
 import { getAudioCtx } from './audio.js';
+import { accentControl as accentPicker } from './exercises/common.js';
 import { runExam } from './exam.js';
 import { dicteeLevel, itemLevel, criterionText, rangeText, LEVEL_UP_PCT } from './levels.js';
+import { checkStatus, transferStats, freshItems, verdict, WINDOW_MIN_H, WINDOW_MAX_H } from './delayed.js';
 
 const app = document.getElementById('app');
 let keyHandlers = {};
@@ -67,6 +69,16 @@ async function homeView() {
   const micDone = await getPref('micTested', false);
 
   const view = h('section', {});
+  const { due } = await checkStatus().catch(() => ({ due: [] }));
+  for (const d of due) {
+    const fresh = await freshItems(d.ex, d.original).catch(() => []);
+    const enough = fresh.length >= d.ex.perRun;
+    view.append(h('div', { class: 'banner info' }, h('span', { style: { fontSize: '26px' } }, '🔁'),
+      h('div', { class: 'spacer' }, h('b', {}, `Contrôle différé : ${d.ex.name}`),
+        h('div', { class: 'small muted' }, `Ta séance du ${fmtDate(d.original.date)} était sous l'objectif (${fmtNum(d.original.primary, d.original.primary % 1 ? 1 : 0)}${d.ex.unit}). Même exercice, contenu jamais vu. Disponible jusqu'au ${fmtDate(d.closesAt.toISOString())}.`),
+        enough ? null : h('div', { class: 'small', style: { color: 'var(--bad)', fontWeight: 800 } }, `Stock de contenus neufs épuisé (${fresh.length} jamais vu(s), il en faut ${d.ex.perRun}) : impossible sans recycler. Il faut écrire de nouveaux items.`)),
+      enough ? h('button', { class: 'btn go', onclick: () => go('delayed/' + d.original.id) }, 'Lancer') : null));
+  }
   if (!micDone && micSupported()) {
     view.append(h('div', { class: 'banner' }, h('span', { style: { fontSize: '26px' } }, '🎙️'),
       h('div', { class: 'spacer' }, h('b', {}, 'Teste ton micro une fois avant les épreuves orales.'), h('div', { class: 'small muted' }, '3 secondes de parole : l’application règle la détection des silences sur ta voix.')),
@@ -203,6 +215,10 @@ async function briefView(id) {
       const own = list.some(x => /(^|\s)\d+\.\s/.test(x));
       b.append(h(own ? 'ul' : 'ol', { class: own ? 'own-num' : '' }, list.map(x => h('li', { html: mdInline(x) }))));
     }
+    else if ((String(content).match(/(^|\s)\d\)\s/g) || []).length >= 2) {
+      const parts = String(content).split(/(?=(?:^|\s)\d\)\s)/).map(x => x.trim()).filter(Boolean);
+      b.append(h('ul', { class: 'own-num' }, parts.map(x => h('li', { html: mdInline(x) }))));
+    }
     else b.append(h('div', { html: mdInline(content) }));
     return b;
   };
@@ -212,7 +228,10 @@ async function briefView(id) {
         h('div', { class: 'g target' }, h('div', { class: 'v' }, fmtNum(o.objectif)), h('div', { class: 'k' }, 'objectif · ' + (o.metrique || ex.metric))),
         h('div', { class: 'g' }, h('div', { class: 'v' }, last ? fmtNum(last.primary, last.primary % 1 ? 1 : 0) : '—'), h('div', { class: 'k' }, 'ton dernier résultat')),
         h('div', { class: 'g' }, h('div', { class: 'v' }, o.actuel == null ? '—' : fmtNum(o.actuel)), h('div', { class: 'k' }, 'niveau relevé par ton prof')))
-      : h('div', { class: 'muted', style: { fontStyle: 'italic' } }, `Objectif pas encore fixé par ton professeur. Mesure suivie : ${ex.metric}. Dernier résultat : ${last ? fmtNum(last.primary, last.primary % 1 ? 1 : 0) + ex.unit : '—'}.`));
+      : h('div', { class: 'muted', style: { fontStyle: 'italic' } }, `Objectif pas encore fixé par ton professeur. Mesure suivie : ${ex.metric}. Dernier résultat : ${last ? fmtNum(last.primary, last.primary % 1 ? 1 : 0) + ex.unit : '—'}.`),
+    o && o.objectif_partie_2 != null ? h('p', { style: { margin: '10px 0 0', fontWeight: 700 } }, `Partie 2 : ${fmtNum(o.objectif_partie_2)} (${o.metrique_partie_2 || 'mots en 3 min'}).`) : null,
+    id === 'interactive-listening' && objectiveOf(objectifs, 'summarize-the-conversation') ? h('p', { style: { margin: '10px 0 0', fontWeight: 700 } }, `Résumé : ${fmtNum(objectiveOf(objectifs, 'summarize-the-conversation').objectif)} (${objectiveOf(objectifs, 'summarize-the-conversation').metrique}).`) : null,
+    objectifs._note ? h('p', { class: 'small faint', style: { margin: '10px 0 0' } }, objectifs._note) : null);
 
   const hiddenNow = await getPref('hideBrief:' + id, false);
   const start = h('button', { class: 'btn go big', onclick: () => go('run/' + id), html: `${icon('play')}<span>Commencer</span> <kbd>Entrée</kbd>` });
@@ -287,14 +306,23 @@ function makeCtx(ex, body, progress, { exam = false, tryQuit }) {
   return ctx;
 }
 
-export async function runOne(ex, { exam = false, count = null, onQuit = null, tryQuitOverride = null } = {}) {
+export class FreshStockError extends Error {}
+
+export async function runOne(ex, { exam = false, count = null, onQuit = null, tryQuitOverride = null, delayedOf = null } = {}) {
   let items = await loadItems(ex);
   const meta = {};
   if (ex.id === 'dictee-longue') {
     meta.level = await dicteeLevel();
+    // Le contrôle différé se fait au niveau de la séance d'origine.
+    if (delayedOf && delayedOf.data && delayedOf.data.level) meta.level = { ...meta.level, level: delayedOf.data.level, max: delayedOf.data.level >= 3 };
     items = items.filter(it => itemLevel(it) === meta.level.level);
   }
   const n = count || ex.perRun;
+  if (delayedOf) {
+    // Jamais de contenu déjà servi : si le stock neuf ne suffit pas, on le dit au lieu de recycler.
+    items = await freshItems(ex, delayedOf);
+    if (items.length < n) throw new FreshStockError(`Stock de contenus neufs épuisé pour ${ex.name} : ${items.length} item(s) jamais vu(s), il en faut ${n}. Le contrôle différé ne peut pas avoir lieu sans recycler. Ajoute des items dans content/${ex.file === 'photos' ? 'photos/photos.json' : ex.file}.`);
+  }
   const picked = await pickItems(ex.id, items, n);
   if (!picked.length) throw new Error('Aucun item disponible pour ' + ex.name);
   await markServed(ex.id, picked);
@@ -323,8 +351,15 @@ export async function runOne(ex, { exam = false, count = null, onQuit = null, tr
     claude: res.claude || [],
     data: res.data || {},
     viewHtml: res.view ? res.view.outerHTML : '',
+    objectiveAtTime: objective ? Number(objective.objectif) : null,
   };
-  session.report = buildReport(ex, session, objective);
+  if (delayedOf) {
+    session.delayedOf = delayedOf.id;
+    session.originalPrimary = delayedOf.primary;
+    session.originalDate = delayedOf.date;
+    session.verdict = verdict(delayedOf, session);
+  }
+  session.report = buildReport(ex, session, objective, objectifs);
   session.id = await saveSession(session);
   releaseMic();
   return session;
@@ -342,12 +377,71 @@ async function runView(id) {
   }
 }
 
+// ---------- Contrôle différé ----------
+async function delayedView(originalId) {
+  const original = await db.get('sessions', Number(originalId));
+  const ex = original && byId(original.type);
+  if (!ex) return go('home');
+  try {
+    const s = await runOne(ex, { delayedOf: original });
+    if (s) go('result/' + s.id);
+  } catch (err) {
+    console.error(err);
+    const stock = err instanceof FreshStockError;
+    mount(h('section', { class: 'panel' }, h('h2', {}, stock ? '🔁 Contrôle différé impossible' : 'Oups'), h('p', {}, String(err.message || err)),
+      h('div', { class: 'row' }, h('button', { class: 'btn', 'data-nav': 'transfers' }, 'Voir les transferts'), h('button', { class: 'btn ghost', 'data-nav': 'home' }, 'Accueil'))));
+  }
+}
+
+async function transfersView() {
+  const [stats, status] = await Promise.all([transferStats(), checkStatus()]);
+  const view = h('section', {});
+  view.append(h('h1', {}, '🔁 Transferts'),
+    h('p', { class: 'muted' }, `Un contrôle différé est proposé ${WINDOW_MIN_H} à ${WINDOW_MAX_H} h après une séance sous l'objectif, sur le même type d'exercice, avec un contenu jamais vu. Il vérifie que l'apprentissage tient.`));
+  const due = h('div', { class: 'items mb' });
+  for (const d of status.due) due.append(h('div', { class: 'item bad' }, h('div', { class: 'lbl' }, 'disponible maintenant'),
+    h('div', { class: 'row' }, h('b', {}, d.ex.name), h('span', { class: 'muted small' }, `séance du ${fmtDate(d.original.date)} · ${fmtNum(d.original.primary, d.original.primary % 1 ? 1 : 0)}${d.ex.unit} · jusqu'au ${fmtDate(d.closesAt.toISOString())}`), h('span', { class: 'spacer' }),
+      h('button', { class: 'btn go', onclick: () => go('delayed/' + d.original.id) }, 'Lancer'))));
+  for (const u of status.upcoming) due.append(h('div', { class: 'item' }, h('div', { class: 'lbl' }, 'à venir'),
+    h('b', {}, u.ex.name), h('span', { class: 'muted small' }, ` — séance du ${fmtDate(u.original.date)} · disponible du ${fmtDate(u.opensAt.toISOString())} au ${fmtDate(u.closesAt.toISOString())}`)));
+  if (status.due.length || status.upcoming.length) view.append(h('h2', {}, 'Contrôles à faire'), due);
+  view.append(h('h2', {}, 'Bilan par exercice'));
+  if (!stats.length) view.append(h('p', { class: 'muted' }, 'Aucun contrôle différé passé pour l’instant.'));
+  else {
+    const rows = stats.map(t => {
+      const ex = byId(t.type);
+      return h('div', { class: 'panel mt ' + SKILLS[ex.skill].cls },
+        h('div', { class: 'row' }, h('h3', { style: { margin: 0 } }, ex.name), h('span', { class: 'spacer' }),
+          h('span', { class: 'muted small' }, `dernier : ${fmtDate(t.last)}`)),
+        h('div', { class: 'metrics' },
+          h('div', { class: 'metric' }, h('div', { class: 'v' }, t.count), h('div', { class: 'k' }, 'contrôles différés passés')),
+          h('div', { class: 'metric' }, h('div', { class: 'v pos' }, t.confirmed), h('div', { class: 'k' }, 'transferts confirmés'))),
+        h('div', { class: 'items' }, t.list.slice().reverse().map(c => h('button', { class: 'sess', onclick: () => go('result/' + c.check.id) },
+          h('span', { class: 'd' }, fmtDate(c.check.date)),
+          h('span', { class: 't' }, `${fmtNum(c.original.primary, c.original.primary % 1 ? 1 : 0)} → ${fmtNum(c.check.primary, c.check.primary % 1 ? 1 : 0)}${ex.unit}`),
+          h('span', { class: 's ' + (c.confirmed ? 'pos' : 'neg') }, c.confirmed ? 'confirmé' : 'non confirmé')))));
+    });
+    view.append(...rows);
+  }
+  // Stock de contenus neufs par type.
+  const stock = h('div', { class: 'items' });
+  view.append(h('h2', { class: 'mt' }, 'Contenus neufs disponibles'), h('p', { class: 'muted small' }, 'Le contrôle différé n’utilise que des contenus jamais servis. Quand le stock d’un exercice est trop bas, il faut en écrire de nouveaux.'), stock);
+  mount(view);
+  setKeys({ Escape: () => go('home') });
+  for (const ex of EXERCISES) {
+    const fresh = await freshItems(ex, null).catch(() => []);
+    const low = fresh.length < ex.perRun;
+    stock.append(h('div', { class: 'item ' + (low ? 'bad' : 'ok') }, h('b', {}, ex.name), ` — ${fresh.length} contenu(s) jamais vu(s)${low ? ` · insuffisant pour un contrôle (il en faut ${ex.perRun})` : ''}`));
+  }
+}
+
 // ---------- Résultat d'une séance ----------
 export async function resultView(sessionId, { embedded = false } = {}) {
   const s = await db.get('sessions', Number(sessionId));
   if (!s) return go('home');
   const ex = byId(s.type) || { name: s.type, skill: 'read', unit: '', metric: '' };
-  const objective = objectiveOf(await loadObjectifs(), s.type);
+  const objectifsAll = await loadObjectifs();
+  const objective = objectiveOf(objectifsAll, s.type);
   const pct = s.score && s.score.pct != null ? s.score.pct : (objective && s.primary != null ? Math.min(1, s.primary / objective.objectif) : 0);
   const gap = objective && s.primary != null ? s.primary - objective.objectif : null;
   const dec = v => (v % 1 ? 1 : 0);
@@ -366,8 +460,19 @@ export async function resultView(sessionId, { embedded = false } = {}) {
         h('div', { class: 'g' }, h('div', { class: 'v' }, objective ? fmtNum(objective.objectif) : '—'), h('div', { class: 'k' }, 'objectif')),
         h('div', { class: 'g' }, h('div', { class: 'v' }, s.primary == null ? '—' : fmtNum(s.primary, dec(s.primary))), h('div', { class: 'k' }, 'résultat')),
         h('div', { class: 'g' }, h('div', { class: 'v ' + (gap == null ? '' : gap >= 0 ? 'pos' : 'neg') }, gap == null ? '—' : (gap >= 0 ? '+' : '−') + fmtNum(Math.abs(gap), dec(gap))), h('div', { class: 'k' }, 'écart'))),
-      objective ? null : h('p', { class: 'small faint mt' }, 'Objectif pas encore fixé par ton professeur.'))));
+      objective ? null : h('p', { class: 'small faint mt' }, 'Objectif pas encore fixé par ton professeur.'),
+      objective && objectifsAll._note ? h('p', { class: 'small faint mt' }, objectifsAll._note) : null)));
 
+  if (s.delayedOf) {
+    const ok = s.verdict === 'Transfert confirmé';
+    view.append(h('div', { class: 'panel transfer ' + (ok ? 'ok' : 'bad') },
+      h('h3', {}, '🔁 Contrôle différé'),
+      h('div', { class: 'cmp' },
+        h('div', { class: 'g' }, h('div', { class: 'v' }, fmtNum(s.originalPrimary, s.originalPrimary % 1 ? 1 : 0)), h('div', { class: 'k' }, 'séance du ' + fmtDate(s.originalDate, false))),
+        h('div', { class: 'g' }, h('div', { class: 'v' }, fmtNum(s.primary, s.primary % 1 ? 1 : 0)), h('div', { class: 'k' }, 'contrôle (contenu neuf)')),
+        h('div', { class: 'g' }, h('div', { class: 'v ' + (ok ? 'pos' : 'neg') }, ok ? '✓' : '✗'), h('div', { class: 'k' }, ok ? 'maintenu ou amélioré' : 'en baisse'))),
+      h('p', { style: { fontWeight: 900, fontSize: '18px', margin: '12px 0 0', color: ok ? 'var(--ok)' : 'var(--bad)' } }, s.verdict)));
+  }
   for (const r of s.reminders || []) view.append(h('div', { class: 'reminder' }, '↻ Règle de méthode non appliquée : ' + r));
 
   if (s.viewHtml) {
@@ -384,6 +489,7 @@ export async function resultView(sessionId, { embedded = false } = {}) {
     }
   }
 
+  if (ORAL.includes(s.type)) view.append(h('p', { class: 'small faint mt' }, ORAL_NOTE));
   for (const c of s.claude || []) view.append(claudeButton(c));
 
   const md = s.report || '';
@@ -540,21 +646,29 @@ async function micView(returnTo) {
   view.append(voiceBox);
   const renderVoice = async () => {
     await voicesReady();
-    const vs = pickVoices();
+    const us = pickVoices('US'), gb = pickVoices('GB');
     const rate = await getRate();
     const slider = h('input', { type: 'range', min: '0.7', max: '1.2', step: '0.05', value: String(rate) });
     const lab = h('b', {}, fmtNum(rate, 2));
     slider.addEventListener('input', () => { lab.textContent = fmtNum(+slider.value, 2); setRate(+slider.value); });
-    voiceBox.replaceChildren(
-      h('h3', {}, '🔊 Voix anglaise (américaine)'),
-      ttsSupported()
-        ? h('p', { class: 'muted small' }, vs.a ? `Voix principale : ${vs.a.name} (${vs.a.lang}) · second interlocuteur : ${vs.sameVoice ? 'même voix (aucune seconde voix de qualité supérieure sur cet appareil)' : vs.b.name}` : 'Aucune voix anglaise trouvée sur cet appareil.')
-        : h('p', { class: 'reminder' }, 'La synthèse vocale n’est pas disponible dans ce navigateur.'),
-      vs.hasUS ? null : h('p', { class: 'reminder' }, 'Aucune voix en-US installée. Sur iPhone : Réglages → Accessibilité → Contenu énoncé → Voix → Anglais (États-Unis).'),
-      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => speak('Hello! This is the voice you will hear in the listening exercises. I am going to read at a natural speed.').catch(() => toast('Lecture impossible')) }, '▶ Écouter la voix A'),
-        h('button', { class: 'btn', onclick: () => speak('And this is the second speaker, for conversations with a professor or another student.', { voice: 'b' }).catch(() => toast('Lecture impossible')) }, '▶ Voix B')),
+    const line = (vs, label) => vs.fallback
+      ? h('li', {}, `${label} : aucune voix de qualité sur cet appareil, la voix américaine est utilisée à la place.`)
+      : h('li', {}, `${label} : ${vs.a ? vs.a.name : '—'} · second interlocuteur : ${vs.sameVoice ? 'même voix (pas de seconde voix de qualité supérieure)' : vs.b.name}`);
+    const test = (acc, voice, text) => () => speak(text, { accent: acc, voice }).catch(() => toast('Lecture impossible'));
+    voiceBox.replaceChildren(...[
+      h('h3', {}, '🔊 Voix anglaises'),
+      ttsSupported() ? h('ul', { class: 'small muted', style: { paddingLeft: '1.2em' } }, line(us, 'Américaine (US)'), line(gb, 'Britannique (UK)')) : h('p', { class: 'reminder' }, 'La synthèse vocale n’est pas disponible dans ce navigateur.'),
+      us.hasUS ? null : h('p', { class: 'reminder' }, 'Aucune voix en-US installée. Sur iPhone : Réglages → Accessibilité → Contenu énoncé → Voix → Anglais (États-Unis).'),
+      gb.fallback ? h('p', { class: 'cover-note small' }, 'Pour une voix britannique sur iPhone : Réglages → Accessibilité → Contenu énoncé → Voix → Anglais → Anglais (Royaume-Uni) → Daniel (Améliorée).') : null,
+      h('div', { class: 'row' },
+        h('button', { class: 'btn', onclick: test('US', 'a', 'Hello! This is the American voice you will hear in the listening exercises.') }, '▶ US — voix A'),
+        h('button', { class: 'btn', onclick: test('US', 'b', 'And this is the second speaker, for conversations with a professor or another student.') }, '▶ US — voix B'),
+        h('button', { class: 'btn', onclick: test('GB', 'a', 'Hello! This is the British voice you will hear in the listening exercises.') }, '▶ UK — voix A'),
+        h('button', { class: 'btn', onclick: test('GB', 'b', 'And this is the second speaker, with a British accent.') }, '▶ UK — voix B')),
       h('div', { class: 'speed' }, 'Vitesse de lecture', slider, lab),
-      h('p', { class: 'small faint mt' }, srSupported() ? 'Reconnaissance vocale disponible ✓' : '⚠️ Reconnaissance vocale indisponible dans ce navigateur : le nombre de mots à l’oral ne pourra pas être mesuré. Utilise Chrome sur ordinateur ou Safari sur iPhone.'));
+      h('div', { class: 'row center mt' }, accentPicker()),
+      h('p', { class: 'small faint center' }, 'Accent des épreuves audio : « Aléatoire » alterne US et UK d’un item à l’autre (réglage par défaut).'),
+      h('p', { class: 'small faint mt' }, srSupported() ? 'Reconnaissance vocale disponible ✓' : '⚠️ Reconnaissance vocale indisponible dans ce navigateur : le nombre de mots à l’oral ne pourra pas être mesuré. Utilise Chrome sur ordinateur ou Safari sur iPhone.')].filter(Boolean));
   };
   renderVoice();
   mount(view);
@@ -600,6 +714,8 @@ async function router() {
     if (route === 'history') return await historyView(arg);
     if (route === 'mic') return await micView(arg ? arg + (arg2 ? '/' + arg2 : '') : null);
     if (route === 'exam') return await examView(arg || 'full');
+    if (route === 'delayed') return await delayedView(arg);
+    if (route === 'transfers') return await transfersView();
     return await homeView();
   } catch (err) {
     console.error(err);

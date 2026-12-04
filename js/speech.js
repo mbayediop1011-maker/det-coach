@@ -28,9 +28,24 @@ export async function voicesReady(timeout = 2500) {
   return voicesCache;
 }
 
-// Voix A (principale) et voix B (second interlocuteur) : voir voicepick.js.
-export function pickVoices() {
-  return chooseVoices(voicesCache.length ? voicesCache : loadVoices());
+// Voix A (principale) et voix B (second interlocuteur) pour un accent : voir voicepick.js.
+export function pickVoices(accent = 'US') {
+  return chooseVoices(voicesCache.length ? voicesCache : loadVoices(), accent);
+}
+
+// Accent : 'random' (par défaut, alterne d'un item à l'autre), 'US' ou 'GB'.
+export const ACCENT_LABEL = { US: 'américain', GB: 'britannique', random: 'aléatoire' };
+export async function getAccentPref() { return (await getPref('ttsAccent', 'random')) || 'random'; }
+export async function setAccentPref(a) { return setPref('ttsAccent', a); }
+// Accent tiré pour un nouvel item (phrase, scénario, thème).
+export async function newItemAccent() {
+  const p = await getAccentPref();
+  return p === 'random' ? (Math.random() < 0.5 ? 'US' : 'GB') : p;
+}
+// Accent à utiliser au moment de lire : un choix fixe s'applique tout de suite, sinon celui de l'item.
+export async function accentFor(itemAccent) {
+  const p = await getAccentPref();
+  return p === 'random' ? (itemAccent || 'US') : p;
 }
 
 export async function getRate() { return (await getPref('ttsRate', 1)) || 1; }
@@ -57,12 +72,13 @@ export function cancelSpeech() {
 }
 
 // Lit le texte sans jamais l'afficher. Résout à la fin de la lecture.
-export async function speak(text, { voice = 'a', rate = null, pitch = null } = {}) {
+// Renvoie l'accent réellement utilisé ('US' ou 'GB').
+export async function speak(text, { voice = 'a', rate = null, pitch = null, accent = null } = {}) {
   if (!ttsSupported()) throw new Error('tts-unsupported');
   await voicesReady();
   cancelSpeech();
   const token = ++speakingToken;
-  const vs = pickVoices();
+  const vs = pickVoices(accent || await accentFor(null));
   const v = voice === 'b' ? vs.b : vs.a;
   const r = rate ?? await getRate();
   const p = pitch ?? 1; // jamais de hauteur modifiée : ça déforme la voix et nuit à la compréhension
@@ -84,6 +100,7 @@ export async function speak(text, { voice = 'a', rate = null, pitch = null } = {
       try { synth.resume(); } catch {}
     });
   }
+  return vs.accent;
 }
 
 // ---------- Reconnaissance vocale ----------

@@ -1,11 +1,13 @@
 // Interactive Speaking — 2 thèmes, 3 à 4 questions chacun, posées à l'oral et entendues une seule fois.
 // Le chrono de 35 s démarre quand la question est terminée ; il faut cliquer pour enregistrer. (Guide 2026 §4.6)
-import { h, fmtNum, speak, cancelSpeech, recordPhase, oralMetricsView, oralReportLines, oralClaudeMeasures, sleep } from './common.js';
+import { h, fmtNum, speak, cancelSpeech, recordPhase, oralMetricsView, oralReportLines, oralClaudeMeasures, sleep, accentControl, newItemAccent, accentFor, ACC_SHORT } from './common.js';
 
 export async function run(ctx, items) {
   const t0 = performance.now();
   const answers = [];
   const qs = items.flatMap(it => it.questions.slice(0, 4).map((q, i) => ({ topic: it.topic, q, first: i === 0, item: it })));
+  const topicAcc = {};
+  for (const it of items) topicAcc[it.topic] = await newItemAccent();
   for (let i = 0; i < qs.length; i++) {
     if (ctx.aborted) return null;
     const { topic, q, first } = qs[i];
@@ -16,16 +18,17 @@ export async function run(ctx, items) {
     ctx.root.replaceChildren(h('div', { class: 'panel' },
       first ? h('div', { class: 'cover-note center', style: { marginBottom: '10px' } }, `Nouveau thème : ${topic}`) : null,
       h('div', { class: 'instruction center' }, 'Listen to the question and record your answer.'),
-      avatar, status, area));
+      avatar, status, area, h('div', { class: 'row center mt' }, accentControl())));
     if (first && i > 0) await sleep(900);
     avatar.classList.add('talking');
-    try { await speak(q, { voice: i % 2 ? 'b' : 'a' }); } catch { status.textContent = 'Lecture impossible : la question est affichée.'; area.append(h('p', { class: 'cover-note' }, q)); }
+    let usedAcc = await accentFor(topicAcc[topic]);
+    try { usedAcc = await speak(q, { voice: i % 2 ? 'b' : 'a', accent: usedAcc }); } catch { status.textContent = 'Lecture impossible : la question est affichée.'; area.append(h('p', { class: 'cover-note' }, q)); }
     avatar.classList.remove('talking');
     if (ctx.aborted) return null;
     status.textContent = '';
     const m = await recordPhase(ctx, area, 35, { exerciseId: ctx.ex.id, recLabel: `Interactive Speaking — question ${i + 1}`, requireClick: true });
     if (ctx.aborted) return null;
-    answers.push({ topic, q, m });
+    answers.push({ topic, q, m, accent: usedAcc });
     cancelSpeech();
     await sleep(400);
   }
@@ -55,7 +58,7 @@ export async function run(ctx, items) {
     reminders,
     sections: [
       { title: 'Régularité', body: `- « I think » par réponse : ${thinks.join(', ')}\n- Mots par réponse : ${perAnswer.map(x => x == null ? '—' : x).join(', ')}${known.length ? ` · min ${Math.min(...known)} · max ${Math.max(...known)}` : ''}${sd == null ? '' : ` · écart-type ${fmtNum(sd, 1)}`}\n- Temps non utilisé par réponse : ${answers.map(a => a.m && !a.m.skipped ? Math.round(a.m.unusedSec) + ' s' : '—').join(', ')}` },
-      ...answers.map((a, i) => ({ title: `Question ${i + 1} — ${a.topic}`, body: `- Question : ${a.q}\n${oralReportLines(a.m)}` })),
+      ...answers.map((a, i) => ({ title: `Question ${i + 1} — ${a.topic}`, body: `- Question : ${a.q}\n- Accent : ${a.accent ? ACC_SHORT[a.accent] : '—'}\n${oralReportLines(a.m)}` })),
     ],
     audio: answers.filter(a => a.m && a.m.recId).map((a, i) => ({ recId: a.m.recId, label: `Question ${i + 1}` })),
     view: h('div', {}, h('div', { class: 'panel' }, h('h3', {}, 'Régularité'), h('div', { class: 'metrics' },

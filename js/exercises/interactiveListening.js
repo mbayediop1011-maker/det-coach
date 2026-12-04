@@ -1,6 +1,6 @@
 // Interactive Listening — Listen and Complete + Listen and Respond (6 min 30 en commun),
 // puis Summarize the Conversation (75 s, chrono séparé). (Guide 2026 §3.6 et §4.1)
-import { h, Timer, fmtNum, pct, listenButton, speak, cancelSpeech, choiceList, writePhase, writingMetricsView, writingReportLines, writingClaudeMeasures, sleep } from './common.js';
+import { h, Timer, fmtNum, pct, listenButton, speak, cancelSpeech, choiceList, writePhase, writingMetricsView, writingReportLines, writingClaudeMeasures, sleep, accentControl, newItemAccent, accentFor, ACC_SHORT } from './common.js';
 import { overlapScore } from '../compare.js';
 import { shuffle } from '../ui.js';
 
@@ -19,7 +19,9 @@ export async function run(ctx, items) {
 
   // 1. Listen and Complete
   ctx.setProgress('Listen and Complete');
-  const lb = listenButton({ onPlay: () => speak(item.scenario, { voice: 'a' }) });
+  const itemAcc = await newItemAccent();
+  let usedAcc = null;
+  const lb = listenButton({ onPlay: async () => { const acc = await accentFor(itemAcc); usedAcc = usedAcc || acc; usedAcc = await speak(item.scenario, { voice: 'a', accent: acc }); } });
   const inputs = item.complete.map(c => {
     const [before, after] = c.text.split('___');
     const inp = h('input', { class: 'answer', style: { display: 'inline-block', width: 'min(100%, 340px)', padding: '6px 10px', fontSize: '17px', margin: '4px 0' }, autocorrect: 'off', spellcheck: 'false', lang: 'en' });
@@ -28,7 +30,7 @@ export async function run(ctx, items) {
   let next = h('button', { class: 'btn go', html: '<span>Suivant</span> <kbd>Entrée</kbd>' });
   area.replaceChildren(h('div', { class: 'panel' },
     h('div', { class: 'instruction' }, `Listen to the scenario and complete the sentences. You will then have a conversation with ${who}.`),
-    lb.el, ...inputs.map(x => x.el), h('div', { class: 'row end mt' }, next)));
+    lb.el, ...inputs.map(x => x.el), h('div', { class: 'row mt' }, accentControl(), h('span', { class: 'spacer' }), next)));
   ctx.setKeys({ Space: () => lb.play(), Enter: () => next.click() });
   await Promise.race([new Promise(r => next.addEventListener('click', r)), timeUpP]);
   cancelSpeech();
@@ -56,7 +58,7 @@ export async function run(ctx, items) {
         const b = h('div', { class: 'bubble them audio' }, '🔊 …');
         convo.append(b);
         avatar.classList.add('talking');
-        await Promise.race([speak(t.line, { voice: 'b' }).catch(() => {}), timeUpP]);
+        await Promise.race([accentFor(itemAcc).then(acc => speak(t.line, { voice: 'b', accent: acc })).then(a => { usedAcc = a || usedAcc; }).catch(() => {}), timeUpP]);
         avatar.classList.remove('talking');
         b.textContent = '🔊 (réplique entendue)';
       } else {
@@ -126,7 +128,7 @@ export async function run(ctx, items) {
     score: { text: `${fmtNum(p1 + p2, 1)} / ${n} points (${fmtNum(p, 0)} %) · résumé : ${w.words} mots`, pct: p / 100 },
     primary: p,
     sections: [
-      { title: 'Listen and Complete', body: `- Écoutes du scénario : ${scenarioPlays}\n` + part1.map(r => `- ${r.text} — attendu « ${r.answer} », donné ${r.given ? '« ' + r.given + ' »' : 'vide'} — ${Math.round(r.score * 100)} %`).join('\n') },
+      { title: 'Listen and Complete', body: `- Accent : ${usedAcc ? ACC_SHORT[usedAcc] : '—'}\n- Écoutes du scénario : ${scenarioPlays}\n` + part1.map(r => `- ${r.text} — attendu « ${r.answer} », donné ${r.given ? '« ' + r.given + ' »' : 'vide'} — ${Math.round(r.score * 100)} %`).join('\n') },
       { title: 'Listen and Respond', body: part2.map((r, i) => `- Réplique ${i + 1} : ${r.ok ? 'juste' : r.given ? `FAUX — donné « ${r.given} », attendu « ${r.answer} »` : `non répondu — attendu « ${r.answer} »`}`).join('\n') },
       { title: 'Summarize the Conversation (75 s)', body: writingReportLines(w) },
       { title: 'Conversation', body: fullTranscript.map(l => '- ' + l).join('\n') },

@@ -2,7 +2,7 @@
 import { h, icon, esc, fmtNum, fmtSec, countWords, sleep } from '../ui.js';
 import { Timer } from '../timer.js';
 import { Recorder, analyzeSpeech, vuMeter, getThreshold, timelineBar, micSupported } from '../audio.js';
-import { Transcriber, speak, cancelSpeech } from '../speech.js';
+import { Transcriber, speak, cancelSpeech, getAccentPref, setAccentPref, newItemAccent, accentFor } from '../speech.js';
 import { repetitions } from '../compare.js';
 import { typingCurve } from '../charts.js';
 
@@ -370,6 +370,20 @@ export function writingClaudeMeasures(w) {
   return `- ${w.words} mots en ${fmtNum(w.usedSec, 0)} s sur ${w.allowedSec} s accordées (${fmtNum(w.wpm)} mots/min)
 - mots pleins employés 3 fois ou plus : ${w.repetitions.length ? w.repetitions.map(r => `${r.word} ×${r.n}`).join(', ') : 'aucun'}`;
 }
+
+// ---------- Choix de l'accent (Aléatoire / US / UK) ----------
+export const ACC_SHORT = { US: 'US', GB: 'UK' };
+export function accentControl() {
+  const opts = [['random', 'Aléatoire'], ['US', 'US'], ['GB', 'UK']];
+  const btns = opts.map(([v, l]) => h('button', { type: 'button', class: 'acc-btn', 'data-v': v }, l));
+  getAccentPref().then(p => btns.forEach(b => b.classList.toggle('on', b.dataset.v === p)));
+  btns.forEach(b => b.addEventListener('click', async () => {
+    await setAccentPref(b.dataset.v);
+    btns.forEach(x => x.classList.toggle('on', x === b));
+  }));
+  return h('div', { class: 'accent', title: 'Accent des voix' }, h('span', {}, 'Accent'), ...btns);
+}
+export { newItemAccent, accentFor };
 
 // ---------- Bouton d'écoute ----------
 export function listenButton({ maxPlays = Infinity, onPlay, label = 'Écouter' }) {

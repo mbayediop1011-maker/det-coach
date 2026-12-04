@@ -1,4 +1,5 @@
 {
+  "_note": "Repères d'entraînement, calculés à partir des vitesses mesurées de l'utilisateur. Ce ne sont pas des seuils de réussite officiels.",
   "read-and-select": {
     "metrique": "pourcentage",
     "objectif": 85,
@@ -36,37 +37,44 @@
   },
   "write-about-the-photo": {
     "metrique": "mots en 60 s",
-    "objectif": 55,
+    "objectif": 25,
     "actuel": 38
   },
   "interactive-writing": {
-    "metrique": "mots en 5 min",
-    "objectif": 180,
-    "actuel": null
+    "metrique": "mots en 5 min (partie 1)",
+    "objectif": 110,
+    "actuel": null,
+    "objectif_partie_2": 65,
+    "metrique_partie_2": "mots en 3 min (partie 2)"
   },
   "writing-sample": {
     "metrique": "mots en 5 min",
-    "objectif": 200,
+    "objectif": 110,
     "actuel": null
   },
   "speak-about-the-photo": {
     "metrique": "mots en 90 s",
-    "objectif": 130,
+    "objectif": 110,
     "actuel": 97
   },
   "read-then-speak": {
     "metrique": "mots en 90 s",
-    "objectif": 120,
+    "objectif": 100,
     "actuel": 83
   },
   "interactive-speaking": {
     "metrique": "mots par réponse de 35 s",
-    "objectif": 60,
+    "objectif": 50,
     "actuel": 55
   },
   "speaking-sample": {
     "metrique": "mots par minute sur 3 min",
     "objectif": 80,
     "actuel": 57
+  },
+  "summarize-the-conversation": {
+    "metrique": "mots en 75 s",
+    "objectif": 25,
+    "actuel": null
   }
 }

@@ -130,9 +130,26 @@ Lancer `python3 tools/build-sw.py` pour mettre à jour la liste des fichiers dis
 - **Taux d'omission** : mots attendus absents de la réponse, divisés par le nombre de mots attendus. Un mot omis n'est pas une erreur de découpage.
 - **Position du décrochage** : rang, dans la phrase, du dernier mot juste avant la première série de 2 mots attendus perdus d'affilée (omis ou remplacés par un mot sans rapport). Une faute d'orthographe proche ou un collage ne fait pas décrocher. Pour chaque séance : nombre de phrases qui décrochent, rang moyen, et part moyenne de la phrase tenue (une phrase qui ne décroche pas compte pour 100 %). Le seuil de 2 mots est `COLLAPSE_RUN` dans `js/compare.js`.
 
+## Contrôle différé (transfert)
+
+48 à 72 h après une séance dont le score est sous l'objectif, l'accueil propose un **contrôle différé** : le même type d'exercice, avec un contenu **jamais servi**. Le rapport affiche les deux scores côte à côte et conclut par « Transfert confirmé » (score maintenu ou amélioré) ou « Transfert non confirmé — à retravailler ». L'objectif retenu est celui en vigueur le jour de la séance d'origine.
+
+- L'écran **Transferts** (bouton en haut) liste les contrôles à faire et à venir, le bilan par exercice (contrôles passés, transferts confirmés, date du dernier) et le **stock de contenus neufs** par exercice.
+- Un contenu déjà servi n'est jamais réutilisé pour un contrôle. Si le stock neuf est insuffisant, l'application l'indique au lieu de recycler : il faut écrire de nouveaux items.
+- La dictée est contrôlée au niveau de longueur de la séance d'origine.
+- Réglages dans `js/delayed.js` (fenêtre de 48 à 72 h).
+
+## Accents
+
+Toutes les épreuves audio (Listen and Type, Interactive Listening, Interactive Speaking, dictée) proposent un choix d'accent : **Aléatoire** (par défaut, alterne américain et britannique d'un item à l'autre), **US** ou **UK**. Le même choix existe dans l'écran Micro, avec un test de chaque voix. Les voix robotiques sont exclues. Sans voix britannique de qualité sur l'appareil, la voix américaine est utilisée (l'écran Micro l'indique). L'accent utilisé figure dans le rapport, item par item.
+
+## Objectifs : repères d'entraînement
+
+Les objectifs de `objectifs.json` sont des **repères d'entraînement**, calculés à partir des vitesses mesurées de l'utilisateur, et non des seuils de réussite officiels ; la mention s'affiche sous chaque objectif (`_note`). Interactive Writing a un repère par partie (`objectif` pour la partie 1, `objectif_partie_2` pour la partie 2). Le résumé d'Interactive Listening a son propre repère (`summarize-the-conversation`).
+
 ## Ce que l'application mesure, et ce qu'elle ne fait pas
 
-- **À l'oral** : audio brut (opus 128 kbps quand le navigateur le permet, sinon AAC sur iPhone), écrit seconde par seconde dans IndexedDB et récupérable si l'onglet se ferme. La détection des silences se fait sur le signal (RMS sur 50 ms, seuil calibré au test micro, `autoGainControl: false`). L'application mesure la durée de parole effective, les silences de plus d'une seconde (nombre, durée, position), le nombre de mots, les mots par minute (sur la durée totale et sur la parole effective) et le temps non utilisé. La transcription du navigateur est affichée comme indice, pas comme vérité.
+- **À l'oral** : audio brut (opus 128 kbps quand le navigateur le permet, sinon AAC sur iPhone), écrit seconde par seconde dans IndexedDB et récupérable si l'onglet se ferme. La détection des silences se fait sur le signal (RMS sur 50 ms, seuil calibré au test micro, `autoGainControl: false`). L'application mesure la durée de parole effective, les silences de plus d'une seconde (nombre, durée, position), le nombre de mots, les mots par minute (sur la durée totale et sur la parole effective) et le temps non utilisé. La transcription du navigateur est affichée comme indice, pas comme vérité. Chaque rapport oral se termine par : « Nombre de mots et débit estimés par transcription automatique : valeurs approximatives. Les silences sont mesurés sur l'audio. La prononciation n'est pas mesurée par cette application. » Chaque réponse orale reste réécoutable depuis l'historique.
 - **À l'écrit** : nombre de mots, mots par minute, courbe de frappe, plus longue pause d'écriture, temps non utilisé, mots pleins employés 3 fois ou plus.
 - **Aucune note de contenu** n'est inventée par l'application. Les rapports contiennent seulement des chiffres bruts. Le bouton **« Corriger avec Claude »** copie une demande de correction aux critères officiels du DET, à coller dans Claude : la correction se fait hors de l'application.
 

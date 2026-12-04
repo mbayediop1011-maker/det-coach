@@ -1,6 +1,6 @@
 // Dictée longue (hors test) — dix phrases, exactement deux écoutes imposées.
 // On écrit après la première écoute, on corrige après la seconde. Score du premier passage séparé.
-import { h, fmtNum, speak, cancelSpeech, icon, sleep } from './common.js';
+import { h, fmtNum, speak, cancelSpeech, icon, sleep, accentControl, newItemAccent, accentFor, ACC_SHORT } from './common.js';
 import { alignWords, diffHtml, diffText, segmentationErrors, COLLAPSE_RUN } from '../compare.js';
 import { LEVEL_UP_PCT, rangeText } from '../levels.js';
 import { getRate, setRate } from '../speech.js';
@@ -57,7 +57,7 @@ export async function run(ctx, items) {
     h('div', { class: 'panel mt' }, h('h3', {}, 'Correction phrase par phrase'),
       h('p', { class: 'small muted' }, 'Barré rouge : écrit faux · vert : attendu · souligné jaune : mot omis. Contractions et formes développées sont équivalentes (there’s = there is).'),
       h('div', { class: 'items' }, results.map((r, i) => h('div', { class: 'item ' + (r.a2.exact ? 'ok' : 'bad') },
-        h('div', { class: 'lbl' }, `Phrase ${i + 1} · 1er passage ${r.a1.correct}/${r.a1.total} · ${colText(r.a1.collapse)}${r.a1.omitted ? ` · ${r.a1.omitted} omis` : ''} · 2e passage ${r.a2.correct}/${r.a2.total}`),
+        h('div', { class: 'lbl' }, `Phrase ${i + 1}${r.accent ? ` · accent ${ACC_SHORT[r.accent]}` : ''} · 1er passage ${r.a1.correct}/${r.a1.total} · ${colText(r.a1.collapse)}${r.a1.omitted ? ` · ${r.a1.omitted} omis` : ''} · 2e passage ${r.a2.correct}/${r.a2.total}`),
         h('div', { style: { fontWeight: 800, margin: '4px 0' } }, r.sentence),
         h('div', { class: 'small muted' }, '1er passage :'), h('div', { class: 'diff', html: diffHtml(r.a1.ops) }),
         h('div', { class: 'small muted mt' }, '2e passage :'), h('div', { class: 'diff', html: diffHtml(r.a2.ops) }),
@@ -79,7 +79,7 @@ export async function run(ctx, items) {
     primary: Math.round(pct1 * 10) / 10,
     sections: [
       { title: 'Scores', body: scores },
-      { title: 'Détail par phrase', body: results.map((r, i) => `${i + 1}. ${r.sentence}${r.item.features ? ` _(${r.item.features})_` : ''}\n   - 1er passage (${r.a1.correct}/${r.a1.total}, ${r.a1.omitted} omis, ${colText(r.a1.collapse)}) : ${r.t1.trim() || '(vide)'}${r.a1.exact ? '' : `\n     - Écarts : ${diffText(r.a1.ops)}`}\n   - 2e passage (${r.a2.correct}/${r.a2.total}) : ${r.t2.trim() || '(vide)'}${r.a2.exact ? '' : `\n     - Écarts : ${diffText(r.a2.ops)}`}${r.seg1.length ? `\n   - Découpage : ${r.seg1.map(s => s.detail).join(' ; ')}` : ''}`).join('\n') },
+      { title: 'Détail par phrase', body: results.map((r, i) => `${i + 1}. ${r.sentence}${r.item.features ? ` _(${r.item.features})_` : ''} — accent ${r.accent ? ACC_SHORT[r.accent] : '—'}\n   - 1er passage (${r.a1.correct}/${r.a1.total}, ${r.a1.omitted} omis, ${colText(r.a1.collapse)}) : ${r.t1.trim() || '(vide)'}${r.a1.exact ? '' : `\n     - Écarts : ${diffText(r.a1.ops)}`}\n   - 2e passage (${r.a2.correct}/${r.a2.total}) : ${r.t2.trim() || '(vide)'}${r.a2.exact ? '' : `\n     - Écarts : ${diffText(r.a2.ops)}`}${r.seg1.length ? `\n   - Découpage : ${r.seg1.map(s => s.detail).join(' ; ')}` : ''}`).join('\n') },
     ],
     view,
     data: { pctPrimary: true, level: L.level, levelUp, firstPass: first, secondPass: second, firstWordsPct: pct1, secondWordsPct: pct2, segErrors: segs.length, omissionRate1: omRate1, keptPct1: keptPct, collapsed1: collapsed.length, avgCollapseRank1: avgRank },
@@ -99,8 +99,10 @@ function one(ctx, item, idx) {
     ctx.root.replaceChildren(h('div', { class: 'panel' },
       h('div', { class: 'instruction' }, 'Deux écoutes imposées. Écris pendant l’audio : au fil de la 1re écoute, puis complète et corrige pendant la 2e.'),
       h('div', { class: 'listen-zone' }, playBtn, dots, caption), ta,
-      h('div', { class: 'row mt' }, h('div', { class: 'speed' }, 'Vitesse', slider), h('span', { class: 'spacer' }), action)));
+      h('div', { class: 'row mt' }, h('div', { class: 'speed' }, 'Vitesse', slider), accentControl(), h('span', { class: 'spacer' }), action)));
 
+    const itemAcc = await newItemAccent();
+    let usedAcc = null;
     let stage = 0; // 0 : avant écoute 1 · 1 : écriture · 2 : écoute 2 en cours · 3 : correction
     let t1 = '';
     const setStage = s => {
@@ -117,7 +119,9 @@ function one(ctx, item, idx) {
       ta.disabled = false; ta.focus();
       dots.children[n - 1].classList.add('used');
       caption.textContent = n === 1 ? 'Écoute 1 sur 2… tape au fil de ce que tu entends' : 'Écoute 2 sur 2… complète et corrige pendant l’audio';
-      try { await speak(item.sentence); } catch { caption.textContent = 'Lecture impossible sur cet appareil.'; }
+      const acc = await accentFor(itemAcc);
+      usedAcc = usedAcc || acc;
+      try { usedAcc = await speak(item.sentence, { accent: acc }); } catch { caption.textContent = 'Lecture impossible sur cet appareil.'; }
       playBtn.classList.remove('playing');
     };
     const step = async () => {
@@ -127,7 +131,7 @@ function one(ctx, item, idx) {
       else if (stage === 3) {
         cancelSpeech();
         const t2 = ta.value;
-        resolve({ item, sentence: item.sentence, t1, t2, a1: alignWords(item.sentence, t1), a2: alignWords(item.sentence, t2), seg1: segmentationErrors(item.sentence, t1) });
+        resolve({ item, accent: usedAcc, sentence: item.sentence, t1, t2, a1: alignWords(item.sentence, t1), a2: alignWords(item.sentence, t2), seg1: segmentationErrors(item.sentence, t1) });
       }
     };
     playBtn.addEventListener('click', () => { if (stage === 0) step(); });
