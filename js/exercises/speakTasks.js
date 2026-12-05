@@ -1,6 +1,6 @@
 // Speak About the Photo (20 s + 90 s), Read Then Speak (20 s + 90 s), Speaking Sample (jusqu'à 30 s + 3 min).
 // (Guide 2026 §4.4, §4.5, §4.8)
-import { h, fmtNum, photoEl, prepPhase, recordPhase, oralMetricsView, oralReportLines, oralClaudeMeasures } from './common.js';
+import { h, fmtNum, photoEl, prepPhase, recordPhase, oralMetricsView, oralReportLines, oralClaudeMeasures, concreteBlock, concreteTarget } from './common.js';
 
 const CFG = {
   'speak-about-the-photo': { prep: 20, canSkip: false, speak: 90, instr: 'Speak about the photo below for 30–90 seconds.' },
@@ -40,18 +40,21 @@ export async function run(ctx, items) {
   const promptView = id === 'speak-about-the-photo'
     ? h('div', { class: 'panel' }, h('img', { class: 'photo', src: 'content/photos/' + item.file, alt: '', style: { maxHeight: '240px' } }))
     : h('div', { class: 'panel' }, h('b', {}, item.prompt), item.bullets ? h('ul', {}, item.bullets.map(b => h('li', {}, b))) : null);
+  const withConcrete = id === 'read-then-speak' || id === 'speaking-sample';
+  const cb = withConcrete && !m.skipped ? concreteBlock([{ label: 'Réponse', text: m.transcript, target: concreteTarget(cfg.speak) }], { transcriptOk: m.srSupported }) : null;
   return {
     durationMs: performance.now() - t0,
     score: { text: m.skipped ? 'Pas de réponse enregistrée' : `${m.words ?? '?'} mots · ${m.wpmTotal == null ? '?' : fmtNum(m.wpmTotal)} mots/min · ${m.silenceCount} silence(s) > 1 s`, pct: null },
     primary: m.words == null ? null : primary,
     reminders,
     sections: [
+      ...(cb ? [{ title: 'Éléments concrets', body: cb.lines.join('\n') }] : []),
       { title: 'Sujet', body: (id === 'speak-about-the-photo' ? `- Photo : ${item.file} (${item.title})` : promptText) + `\n- Préparation utilisée : ${fmtNum(prep, 1)} s sur ${cfg.prep} s` },
       { title: 'Mesures orales', body: oralReportLines(m) },
     ],
     audio: m.recId ? [{ recId: m.recId, label: ctx.ex.name }] : [],
-    view: h('div', {}, promptView, oralMetricsView(m, {})),
+    view: h('div', {}, promptView, cb ? cb.view : null, oralMetricsView(m, {})),
     claude: m.skipped ? [] : [{ exerciseName: `${ctx.ex.name} (${cfg.prep} s de préparation, ${cfg.speak} s de parole)`, kind: 'speaking', prompt: promptText, response: m.transcript, measures: oralClaudeMeasures(m) }],
-    data: { wpmTotal: m.wpmTotal, wpmSpeech: m.wpmSpeech, silenceCount: m.silenceCount, silenceSec: m.silenceSec, unusedSec: m.unusedSec, deadSec: m.deadSec, leadSec: m.analysis.leadMs / 1000 },
+    data: { ...(cb ? cb.data : {}), wpmTotal: m.wpmTotal, wpmSpeech: m.wpmSpeech, silenceCount: m.silenceCount, silenceSec: m.silenceSec, unusedSec: m.unusedSec, deadSec: m.deadSec, leadSec: m.analysis.leadMs / 1000 },
   };
 }

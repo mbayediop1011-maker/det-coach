@@ -1,5 +1,5 @@
 // Interactive Writing — jusqu'à 30 s de lecture, 5 min (étape 1), puis une relance en 3 min sans préparation. (Guide 2026 §4.3)
-import { h, fmtNum, prepPhase, writePhase, writingMetricsView, writingReportLines, writingClaudeMeasures, connectorLine, repeatedConnectors } from './common.js';
+import { h, fmtNum, prepPhase, writePhase, writingMetricsView, writingReportLines, writingClaudeMeasures, connectorLine, repeatedConnectors, concreteBlock, concreteTarget } from './common.js';
 
 export async function run(ctx, items) {
   const item = items[0];
@@ -27,19 +27,21 @@ export async function run(ctx, items) {
   if (w2.unusedSec >= 10) reminders.push(`Étape 2 validée avec ${Math.round(w2.unusedSec)} s inutilisées.`);
   const rep = repeatedConnectors(w1.text + ' ' + w2.text);
   if (rep.length) reminders.push(`Connecteur employé plus d'une fois : ${rep.map(c => `${c.name} ×${c.n}`).join(', ')}.`);
+  const cb = concreteBlock([{ label: 'Partie 1', text: w1.text, target: concreteTarget(300) }, { label: 'Partie 2', text: w2.text, target: concreteTarget(180) }]);
   return {
     durationMs: performance.now() - t0,
     score: { text: `Étape 1 : ${w1.words} mots · étape 2 : ${w2.words} mots`, pct: null },
     primary: w1.words,
     reminders,
     sections: [
+      { title: 'Éléments concrets', body: cb.lines.join('\n') },
       { title: 'Sujet', body: `- Étape 1 : ${item.prompt}\n- Étape 2 : ${item.followUp}\n- Temps de lecture utilisé avant d'écrire : ${fmtNum(prep, 1)} s sur 30 s` },
       { title: 'Connecteurs (étapes 1 et 2)', body: `- ${connectorLine(w1.text + ' ' + w2.text)}` },
       { title: 'Étape 1 (5 min)', body: writingReportLines(w1) },
       { title: 'Étape 2 (3 min)', body: writingReportLines(w2) },
     ],
-    view: h('div', {}, writingMetricsView(w1, { title: 'Étape 1 — ' + item.prompt }), writingMetricsView(w2, { title: 'Étape 2 — ' + item.followUp })),
+    view: h('div', {}, cb.view, writingMetricsView(w1, { title: 'Étape 1 — ' + item.prompt }), writingMetricsView(w2, { title: 'Étape 2 — ' + item.followUp })),
     claude: [{ exerciseName: 'Interactive Writing (5 min + 3 min, les deux étapes notées ensemble)', kind: 'writing', prompt: `Étape 1 : ${item.prompt}\nÉtape 2 (relance) : ${item.followUp}`, response: `ÉTAPE 1 :\n${w1.text}\n\nÉTAPE 2 :\n${w2.text}`, measures: `Étape 1 :\n${writingClaudeMeasures(w1)}\nÉtape 2 :\n${writingClaudeMeasures(w2)}` }],
-    data: { words2: w2.words, wpm: w1.wpm },
+    data: { ...cb.data, words2: w2.words, wpm: w1.wpm },
   };
 }

@@ -187,6 +187,18 @@ async function openExercise(id) {
 }
 
 // ---------- Écran de consignes ----------
+// Encadré commun « un nom, un chiffre, un lieu », identique sur les exercices listés, juste avant le lancement.
+function nameRule(consignes, id) {
+  const r = consignes && consignes._regle_du_nom;
+  if (!r || !(r.exercices || []).includes(id)) return null;
+  return h('div', { class: 'name-rule' },
+    h('div', { class: 'nr-title' }, '🎯 ' + r.titre),
+    h('div', { class: 'nr-body', html: String(r.corps || '').split(/\n\n+/).map(p => `<p>${mdInline(p)}</p>`).join('') }),
+    (r.exemples_contrastes || []).length ? h('div', { class: 'nr-examples' }, r.exemples_contrastes.map(e => h('div', { class: 'nr-ex' },
+      h('div', { class: 'nr-vague' }, h('b', {}, '✗ Vague'), h('span', {}, e.vague)),
+      h('div', { class: 'nr-concret' }, h('b', {}, '✓ Concret'), h('span', {}, e.concret))))) : null,
+    r.tes_ancrages ? h('div', { class: 'nr-anchors', html: mdInline(r.tes_ancrages) }) : null);
+}
 // Consignes propres à une étape d'un exercice (clé dédiée dans consignes.json).
 const SUB_STEPS = {
   'interactive-listening': [['summarize-the-conversation', 'Étape 3 · Summarize the Conversation']],
@@ -264,6 +276,7 @@ async function briefView(id) {
         : [h('div', { class: 'block empty' }, h('div', { class: 'bt' }, '1 à 4 · Consignes'), h('div', {}, 'Consignes pas encore écrites par ton professeur.'))]),
       ...subSteps(id, consignes, block),
       goal),
+    nameRule(consignes, id),
     h('div', { class: 'brief-actions' }, start, toggle,
       h('button', { class: 'btn ghost', 'data-nav': 'home' }, 'Retour')));
   mount(view);
@@ -576,6 +589,11 @@ async function historyView(filter) {
   } else {
     charts.append(h('div', { class: 'chart-card' }, h('h3', {}, `${ex.name} — ${(o && o.metrique) || ex.metric}`),
       h('div', { html: lineChart({ series: [{ name: ex.metric, color: 'var(--c1)', points: pts(null) }], objective: o ? o.objectif : null, unit: '' }) })));
+  }
+  if (list.some(s => s.data && s.data.concrete != null)) {
+    const lastT = list.filter(s => s.data && s.data.concreteTarget).pop();
+    charts.append(h('div', { class: 'chart-card' }, h('h3', {}, 'Éléments concrets (noms propres, nombres, années, durées)'),
+      h('div', { html: lineChart({ series: [{ name: 'éléments concrets', color: '#fbbf24', points: pts('concrete') }], objective: lastT ? lastT.data.concreteTarget : null, objectiveLabel: 'repère', yMin: 0 }) })));
   }
   if (ORAL.includes(current)) {
     charts.append(h('div', { class: 'chart-card' }, h('h3', {}, 'Mots par minute'),

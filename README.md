@@ -130,6 +130,14 @@ Lancer `python3 tools/build-sw.py` pour mettre à jour la liste des fichiers dis
 - **Taux d'omission** : mots attendus absents de la réponse, divisés par le nombre de mots attendus. Un mot omis n'est pas une erreur de découpage.
 - **Position du décrochage** : rang, dans la phrase, du dernier mot juste avant la première série de 2 mots attendus perdus d'affilée (omis ou remplacés par un mot sans rapport). Une faute d'orthographe proche ou un collage ne fait pas décrocher. Pour chaque séance : nombre de phrases qui décrochent, rang moyen, et part moyenne de la phrase tenue (une phrase qui ne décroche pas compte pour 100 %). Le seuil de 2 mots est `COLLAPSE_RUN` dans `js/compare.js`.
 
+## La règle du nom, du chiffre et du lieu
+
+Sur Writing Sample, Interactive Writing, Read Then Speak, Speaking Sample et Interactive Speaking :
+
+- **Encadré commun** « AVANT DE COMMENCER : UN NOM, UN CHIFFRE, UN LIEU », juste avant le bouton de lancement, rigoureusement identique sur les cinq exercices. Il est défini une seule fois, dans `content/consignes.json` → `_regle_du_nom` (titre, corps, exemples contrastés, ancrages, liste des exercices).
+- **Piège n°1** en tête du bloc « Ton piège » de ces cinq exercices.
+- **Éléments concrets détectés** dans le rapport, à l'écran et en courbe dans l'historique : noms propres (majuscule en milieu de phrase ; « Google Maps » compte pour un), nombres en chiffres ou en lettres (avec per cent / percent / %), années de 1900 à 2100, durées (rattachées au nombre qui les précède ; seules, au pluriel uniquement). Repère : un élément par bloc de l'ossature, soit 4 pour une réponse de 3 minutes ou plus, 3 pour 90 secondes, 1 par réponse d'Interactive Speaking. À 0 ou 1, le message rouge « Réponse trop vague. Tu as rempli le temps sans nommer quoi que ce soit. » s'affiche. À l'oral, le compte se fait sur la transcription automatique ; si elle est indisponible, il est marqué « non mesurable ». Réglages dans `js/concrete.js`.
+
 ## Entraînement ciblé : les mots-outils (hors test)
 
 Exercice de remédiation, distinct des épreuves du DET, pour les **chaînes de petits mots non accentués** (in the, of the, have, than…) perdues d'un bloc en dictée. Accessible depuis la section « Entraînement ciblé » de l'accueil. Séries de 8 items, choix d'accent et de vitesse.

@@ -1,4 +1,35 @@
 {
+  "_regle_du_nom": {
+    "_note": "Bloc commun « la règle du nom », affiché à l'identique dans un encadré juste avant le bouton de lancement des exercices listés dans « exercices ». Le modifier ici le modifie partout.",
+    "exercices": [
+      "writing-sample",
+      "interactive-writing",
+      "read-then-speak",
+      "speaking-sample",
+      "interactive-speaking"
+    ],
+    "titre": "AVANT DE COMMENCER : UN NOM, UN CHIFFRE, UN LIEU",
+    "corps": "Pendant le temps de préparation, tu ne cherches pas un plan. Tu cherches TROIS CHOSES, et tu ne commences pas avant de les avoir :\n\n1. UN NOM PROPRE — un pays, une ville, une entreprise, une application, une personne.\n2. UN CHIFFRE — un pourcentage, une durée, une date, un prix, un nombre de personnes.\n3. UN LIEU À TOI — Dakar, Lyon, Lisbonne, Balan, KEM ONE, CPE Lyon.\n\nEnsuite, règle de contrôle : CHAQUE BLOC DE TON OSSATURE CONTIENT AU MOINS UN DES TROIS. Cinq doigts, cinq blocs, et aucun bloc sans nom, sans chiffre ou sans lieu.\n\nLE TEST NE VÉRIFIE PAS TES FAITS. C'est un test de langue. Tu peux inventer un chiffre, un pays, un ami, une entreprise — du moment que c'est plausible. « Turnout was around fifty per cent » rapporte des points. « Many people don't vote » n'en rapporte aucun.\n\nSi tu ne connais pas le chiffre exact, dis AROUND, ABOUT, ROUGHLY, SOMETHING LIKE. Une approximation compte. Une généralité ne compte pas.",
+    "exemples_contrastes": [
+      {
+        "vague": "People have to vote because it is important.",
+        "concret": "In Australia, voting is compulsory, and people who don't vote pay a fine of about twenty dollars. Turnout there is over ninety per cent."
+      },
+      {
+        "vague": "This app helps me to do a lot of things.",
+        "concret": "The app I use every day is Google Maps. I live in Lyon and my plant is in Balan, about forty minutes away, so I check the traffic before I leave."
+      },
+      {
+        "vague": "Pollution is a big problem for the planet.",
+        "concret": "On my site in Balan, we separate PVC from its solvent, and that uses a huge amount of steam. Heat recovery cuts that by around thirty per cent."
+      },
+      {
+        "vague": "Learning a language takes a lot of time.",
+        "concret": "I have been in Lisbon for two months, and I spend about two hours a day on my English. I passed all five of my modules in the first semester."
+      }
+    ],
+    "tes_ancrages": "TU AS TOUJOURS CEUX-LÀ SOUS LA MAIN, QUEL QUE SOIT LE SUJET. Lieux : Dakar (dix-sept ans), Lyon, Lisbonne (deux mois), Balan, CPE Lyon, KEM ONE. Dates : 2021 (départ de Dakar), 2024 (retour), 2027 (IFP School). Chiffres : trois ans d'alternance, quarante minutes de trajet, deux heures d'anglais par jour, cinq modules. Pays : le Sénégal et la France — deux pays que tu connais de l'intérieur, et qui servent sur N'IMPORTE QUELLE question de société : l'éducation, la santé, la famille, le travail, le vote, l'argent, les transports."
+  },
   "read-and-select": {
     "format": "15 à 18 mots présentés un par un. Pour chacun, tu dis s'il s'agit d'un vrai mot anglais ou d'un mot inventé. Environ 5 secondes par mot.",
     "mesure": "Ton étendue de vocabulaire, brute. Mais une mauvaise stratégie peut te faire descendre très au-dessous de ton niveau réel.",
@@ -94,7 +125,7 @@
       "Garde un argument en réserve pour la deuxième question.",
       "LES DIX DERNIÈRES SECONDES : TU RELIS."
     ],
-    "piege": "Le 28 novembre : « For exemple » quatre fois — c'est EXAMPLE avec un A. « the capacity's brain » au lieu de « the brain's capacity ». « focused about » au lieu de « focused ON ». Et « reading » cinq fois en 85 mots : le pronom « it » règle la moitié des répétitions."
+    "piege": "TON PIÈGE NUMÉRO UN, MESURÉ TROIS FOIS : tu remplis le temps avec des généralités et tu ne nommes rien. Tu as produit 195 mots sur le vote obligatoire sans citer un seul pays. Avant de parler ou d'écrire, tu dois avoir ton nom, ton chiffre et ton lieu.\n\nLe 28 novembre : « For exemple » quatre fois — c'est EXAMPLE avec un A. « the capacity's brain » au lieu de « the brain's capacity ». « focused about » au lieu de « focused ON ». Et « reading » cinq fois en 85 mots : le pronom « it » règle la moitié des répétitions."
   },
   "writing-sample": {
     "format": "Un sujet ouvert. 30 secondes pour lire, puis 5 minutes pour écrire.",
@@ -107,7 +138,7 @@
       "Tiens le passé jusqu'au bout quand tu racontes. À l'écrit tu as le temps de vérifier.",
       "LES DIX DERNIÈRES SECONDES : TU RELIS."
     ],
-    "piege": "Le 28 novembre : 8 fautes sur 64 mots, dont le nom de ton propre pays. Ton plafond de frappe est de 26 mots/minute — tu ne peux pas gagner sur la longueur, donc tu gagnes sur la précision et la structure."
+    "piege": "TON PIÈGE NUMÉRO UN, MESURÉ TROIS FOIS : tu remplis le temps avec des généralités et tu ne nommes rien. Tu as produit 195 mots sur le vote obligatoire sans citer un seul pays. Avant de parler ou d'écrire, tu dois avoir ton nom, ton chiffre et ton lieu.\n\nLe 28 novembre : 8 fautes sur 64 mots, dont le nom de ton propre pays. Ton plafond de frappe est de 26 mots/minute — tu ne peux pas gagner sur la longueur, donc tu gagnes sur la précision et la structure."
   },
   "speak-about-the-photo": {
     "format": "Une photo. 20 secondes de préparation, puis 90 secondes de parole.",
@@ -125,7 +156,7 @@
       "Les 20 secondes de préparation servent à UNE SEULE CHOSE : trouver le NOM concret dont tu vas parler (un lieu, un objet, une application, une personne). Ta première phrase contient ce nom. Ensuite, trois parcours possibles selon la question : OPINION = réponse, raison, exemple, conséquence. EXPÉRIENCE = situation, difficulté, action, résultat. COMPARAISON = choix, critères, exemple, limite. Réponds à chacune des sous-questions affichées : cela compte plus que de respecter un plan.",
       "Si tu dis le contraire de ce que tu voulais dire, corrige-toi immédiatement et brièvement — une auto-correction rapide est acceptée au niveau B2. Mais ne reviens pas sur une terminaison manquante (-s, -ed, un article) : ça coûte plus de temps que ça ne rapporte. Et ne t'excuse jamais, ne recommence jamais une phrase entière."
     ],
-    "piege": "Sans nom concret, tu tournes en boucle sur une seule idée. N'emploie 'However' que s'il y a un vrai contraste à exprimer."
+    "piege": "TON PIÈGE NUMÉRO UN, MESURÉ TROIS FOIS : tu remplis le temps avec des généralités et tu ne nommes rien. Tu as produit 195 mots sur le vote obligatoire sans citer un seul pays. Avant de parler ou d'écrire, tu dois avoir ton nom, ton chiffre et ton lieu.\n\nSans nom concret, tu tournes en boucle sur une seule idée. N'emploie 'However' que s'il y a un vrai contraste à exprimer."
   },
   "interactive-speaking": {
     "format": "6 à 8 questions sur DEUX thèmes (3 ou 4 par thème), 35 secondes chacune. La question est posée à l'oral et entendue UNE SEULE FOIS. Le chrono démarre quand le personnage a fini.",
@@ -138,7 +169,7 @@
       "QUESTION ABSTRAITE OU SUR L'AVENIR : nomme UNE chose concrète, puis explique pourquoi. « The biggest challenge will be water. In Senegal, … » Tu n'as pas besoin d'une vision du monde, tu as besoin d'un mot.",
       "Si tu dis le contraire de ce que tu voulais dire, corrige-toi immédiatement et brièvement — une auto-correction rapide est acceptée au niveau B2. Mais ne reviens pas sur une terminaison manquante (-s, -ed, un article) : ça coûte plus de temps que ça ne rapporte. Et ne t'excuse jamais, ne recommence jamais une phrase entière. Tu parles jusqu'à la dernière seconde."
     ],
-    "piege": "Le 26 novembre : tu es monté à 117 mots/minute — c'est ton meilleur débit du test. Mais tu t'arrêtes deux à trois secondes avant la fin de chaque créneau, et la question 8, abstraite, est tombée à 12 mots. Et « I think » quatre fois dans ta meilleure réponse : In my opinion, To me, I'd say, Personally."
+    "piege": "TON PIÈGE NUMÉRO UN, MESURÉ TROIS FOIS : tu remplis le temps avec des généralités et tu ne nommes rien. Tu as produit 195 mots sur le vote obligatoire sans citer un seul pays. Avant de parler ou d'écrire, tu dois avoir ton nom, ton chiffre et ton lieu.\n\nLe 26 novembre : tu es monté à 117 mots/minute — c'est ton meilleur débit du test. Mais tu t'arrêtes deux à trois secondes avant la fin de chaque créneau, et la question 8, abstraite, est tombée à 12 mots. Et « I think » quatre fois dans ta meilleure réponse : In my opinion, To me, I'd say, Personally."
   },
   "speaking-sample": {
     "format": "Un sujet ouvert avec sous-questions. Jusqu'à 30 secondes pour lire, puis 3 MINUTES de réponse orale. Le sujet reste affiché.",
@@ -151,6 +182,6 @@
       "Si tu dis le contraire de ce que tu voulais dire, corrige-toi immédiatement et brièvement — une auto-correction rapide est acceptée au niveau B2. Mais ne reviens pas sur une terminaison manquante (-s, -ed, un article) : ça coûte plus de temps que ça ne rapporte. Et ne t'excuse jamais, ne recommence jamais une phrase entière.",
       "Jamais « So that's all ». Tu finis sur « And that's why… » ou tu t'arrêtes en silence."
     ],
-    "piege": "C'est ici que tes idées s'épuisent. Le 9 novembre : 302 mots en 5 minutes, soit 57 mots/minute, alors que tu tiens 117 sur des rafales de 35 secondes. Ton débit n'est pas en cause — c'est la matière qui manque au bout de deux minutes. D'où les quatre histoires préparées."
+    "piege": "TON PIÈGE NUMÉRO UN, MESURÉ TROIS FOIS : tu remplis le temps avec des généralités et tu ne nommes rien. Tu as produit 195 mots sur le vote obligatoire sans citer un seul pays. Avant de parler ou d'écrire, tu dois avoir ton nom, ton chiffre et ton lieu.\n\nC'est ici que tes idées s'épuisent. Le 9 novembre : 302 mots en 5 minutes, soit 57 mots/minute, alors que tu tiens 117 sur des rafales de 35 secondes. Ton débit n'est pas en cause — c'est la matière qui manque au bout de deux minutes. D'où les quatre histoires préparées."
   }
 }

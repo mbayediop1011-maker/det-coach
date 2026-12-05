@@ -5,6 +5,8 @@ import { Recorder, analyzeSpeech, vuMeter, getThreshold, timelineBar, micSupport
 import { Transcriber, speak, cancelSpeech, getAccentPref, setAccentPref, newItemAccent, accentFor } from '../speech.js';
 import { repetitions } from '../compare.js';
 import { typingCurve } from '../charts.js';
+import { concreteLine, concreteTarget, VAGUE_MSG } from '../concrete.js';
+export { concreteLine, concreteTarget };
 
 // ---------- Notation [préfixe|mot] ----------
 export function parseGapped(text) {
@@ -369,6 +371,29 @@ export function writingReportLines(w, label = '') {
 export function writingClaudeMeasures(w) {
   return `- ${w.words} mots en ${fmtNum(w.usedSec, 0)} s sur ${w.allowedSec} s accordées (${fmtNum(w.wpm)} mots/min)
 - mots pleins employés 3 fois ou plus : ${w.repetitions.length ? w.repetitions.map(r => `${r.word} ×${r.n}`).join(', ') : 'aucun'}`;
+}
+
+// ---------- Éléments concrets (noms propres, nombres, années, durées) ----------
+// parts : [{ label, text, target }] ; renvoie { view, lines, total, data }.
+export function concreteBlock(parts, { transcriptOk = true } = {}) {
+  const res = parts.map(p => ({ ...p, c: concreteLine(p.text, p.target) }));
+  const total = res.reduce((a, r) => a + r.c.n, 0);
+  const target = res.reduce((a, r) => a + (r.target || 0), 0);
+  const vague = transcriptOk && total <= 1;
+  const lines = [`- Éléments concrets détectés : ${transcriptOk ? total : 'non mesurable (transcription indisponible)'}${transcriptOk ? ` (repère : au moins ${target}, soit un par bloc de l'ossature)` : ''}`];
+  if (res.length > 1) for (const r of res) lines.push(`  - ${r.label} : ${r.c.n} (repère ${r.target})${r.c.els.length ? ' — ' + r.c.els.map(e => e.text).join(', ') : ''}`);
+  else if (res[0] && res[0].c.els.length) lines.push(`  - ${res[0].c.els.map(e => `${e.text} (${e.kind})`).join(', ')}`);
+  if (vague) lines.push(`- ${VAGUE_MSG}`);
+  const view = h('div', { class: 'panel mt concrete-panel' + (vague ? ' vague' : '') },
+    h('h3', {}, '🧭 Éléments concrets'),
+    transcriptOk
+      ? h('div', { class: 'metrics' },
+        h('div', { class: 'metric' }, h('div', { class: 'v ' + (total >= target ? 'pos' : 'neg') }, total), h('div', { class: 'k' }, 'noms propres, nombres, années, durées')),
+        h('div', { class: 'metric' }, h('div', { class: 'v' }, target), h('div', { class: 'k' }, 'repère : un par bloc de l’ossature')))
+      : h('p', { class: 'muted' }, 'Non mesurable : la transcription automatique n’est pas disponible.'),
+    ...res.map(r => r.c.els.length ? h('div', { class: 'wchips' }, res.length > 1 ? h('span', { class: 'small muted', style: { alignSelf: 'center' } }, r.label + ' :') : null, r.c.els.map(e => h('span', { class: 'wchip' }, h('b', {}, e.text), ' ', h('span', { class: 'small muted' }, e.kind)))) : null),
+    vague ? h('div', { class: 'vague-msg' }, VAGUE_MSG) : null);
+  return { view, lines, total, target, vague, data: { concrete: transcriptOk ? total : null, concreteTarget: target } };
 }
 
 // ---------- Choix de l'accent (Aléatoire / US / UK) ----------
