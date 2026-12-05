@@ -1,0 +1,1141 @@
+{
+ "_note": "Exercice d'entraînement ciblé (hors test). chains : chaînes de mots-outils (niveau 1 = 3 à 4 mots, niveau 2 = 5 à 7). sentences : phrases complètes ; chains = chaînes qu'elles contiennent (calculé) ; level3 = phrase utilisée au niveau 3 du mode Transcrire. categories : mots-outils masqués en mode Reconnaître, regroupés par catégorie dans le rapport. Pour ajouter une phrase, l'écrire normalement : le script tools/build-mo.py recalcule chains et level3.",
+ "categories": {
+  "articles": {
+   "label": "articles",
+   "words": [
+    "a",
+    "an",
+    "the"
+   ]
+  },
+  "prepositions": {
+   "label": "prépositions",
+   "words": [
+    "in",
+    "of",
+    "at",
+    "for",
+    "to",
+    "from",
+    "than",
+    "on",
+    "by",
+    "with",
+    "about",
+    "into",
+    "out",
+    "up",
+    "off",
+    "over",
+    "since",
+    "through",
+    "during",
+    "until",
+    "after",
+    "before",
+    "like",
+    "except"
+   ]
+  },
+  "auxiliaires": {
+   "label": "auxiliaires",
+   "words": [
+    "have",
+    "has",
+    "had",
+    "been",
+    "was",
+    "were",
+    "do",
+    "did",
+    "does",
+    "is",
+    "are",
+    "am",
+    "be",
+    "being",
+    "will",
+    "would",
+    "can",
+    "could",
+    "should",
+    "shall",
+    "may",
+    "might",
+    "must"
+   ]
+  },
+  "pronoms": {
+   "label": "pronoms et quantifieurs",
+   "words": [
+    "it",
+    "them",
+    "some",
+    "most",
+    "none",
+    "one",
+    "i",
+    "me",
+    "my",
+    "he",
+    "him",
+    "his",
+    "she",
+    "her",
+    "we",
+    "us",
+    "our",
+    "you",
+    "your",
+    "they",
+    "their",
+    "there",
+    "this",
+    "that",
+    "these",
+    "those",
+    "what",
+    "much",
+    "more",
+    "many",
+    "all",
+    "any",
+    "each",
+    "few",
+    "both",
+    "every",
+    "no"
+   ]
+  },
+  "autres": {
+   "label": "autres mots-outils (conjonctions, négation)",
+   "words": [
+    "and",
+    "but",
+    "or",
+    "so",
+    "as",
+    "because",
+    "not",
+    "if",
+    "when",
+    "then"
+   ]
+  }
+ },
+ "chains": [
+  {
+   "id": "c1-01",
+   "level": 1,
+   "text": "in the morning",
+   "given": true
+  },
+  {
+   "id": "c1-02",
+   "level": 1,
+   "text": "at the end",
+   "given": true
+  },
+  {
+   "id": "c1-03",
+   "level": 1,
+   "text": "for a while",
+   "given": true
+  },
+  {
+   "id": "c1-04",
+   "level": 1,
+   "text": "out of town",
+   "given": true
+  },
+  {
+   "id": "c1-05",
+   "level": 1,
+   "text": "one of them",
+   "given": true
+  },
+  {
+   "id": "c1-06",
+   "level": 1,
+   "text": "most of us",
+   "given": true
+  },
+  {
+   "id": "c1-07",
+   "level": 1,
+   "text": "some of it",
+   "given": true
+  },
+  {
+   "id": "c1-08",
+   "level": 1,
+   "text": "none of them",
+   "given": true
+  },
+  {
+   "id": "c1-09",
+   "level": 1,
+   "text": "in front of",
+   "given": true
+  },
+  {
+   "id": "c1-10",
+   "level": 1,
+   "text": "because of the",
+   "given": true
+  },
+  {
+   "id": "c1-11",
+   "level": 1,
+   "text": "by the end",
+   "given": true
+  },
+  {
+   "id": "c1-12",
+   "level": 1,
+   "text": "at the back of",
+   "given": true
+  },
+  {
+   "id": "c1-13",
+   "level": 1,
+   "text": "for the rest",
+   "given": true
+  },
+  {
+   "id": "c1-14",
+   "level": 1,
+   "text": "more of it",
+   "given": true
+  },
+  {
+   "id": "c1-15",
+   "level": 1,
+   "text": "as much as",
+   "given": true
+  },
+  {
+   "id": "c1-16",
+   "level": 1,
+   "text": "than it was",
+   "given": true
+  },
+  {
+   "id": "c1-17",
+   "level": 1,
+   "text": "out of it",
+   "given": false
+  },
+  {
+   "id": "c1-18",
+   "level": 1,
+   "text": "all of them",
+   "given": false
+  },
+  {
+   "id": "c1-19",
+   "level": 1,
+   "text": "a lot of",
+   "given": false
+  },
+  {
+   "id": "c1-20",
+   "level": 1,
+   "text": "as well as",
+   "given": false
+  },
+  {
+   "id": "c1-21",
+   "level": 1,
+   "text": "at the start",
+   "given": false
+  },
+  {
+   "id": "c1-22",
+   "level": 1,
+   "text": "in the end",
+   "given": false
+  },
+  {
+   "id": "c1-23",
+   "level": 1,
+   "text": "on the way to",
+   "given": false
+  },
+  {
+   "id": "c1-24",
+   "level": 1,
+   "text": "by the time",
+   "given": false
+  },
+  {
+   "id": "c1-25",
+   "level": 1,
+   "text": "as soon as",
+   "given": false
+  },
+  {
+   "id": "c1-26",
+   "level": 1,
+   "text": "each of them",
+   "given": false
+  },
+  {
+   "id": "c1-27",
+   "level": 1,
+   "text": "on top of the",
+   "given": false
+  },
+  {
+   "id": "c1-28",
+   "level": 1,
+   "text": "in spite of",
+   "given": false
+  },
+  {
+   "id": "c1-29",
+   "level": 1,
+   "text": "up to the",
+   "given": false
+  },
+  {
+   "id": "c1-30",
+   "level": 1,
+   "text": "from the start",
+   "given": false
+  },
+  {
+   "id": "c2-01",
+   "level": 2,
+   "text": "in the old part of town",
+   "given": true
+  },
+  {
+   "id": "c2-02",
+   "level": 2,
+   "text": "at the top of the hill",
+   "given": true
+  },
+  {
+   "id": "c2-03",
+   "level": 2,
+   "text": "for the rest of the week",
+   "given": true
+  },
+  {
+   "id": "c2-04",
+   "level": 2,
+   "text": "at the end of the month",
+   "given": true
+  },
+  {
+   "id": "c2-05",
+   "level": 2,
+   "text": "one of the things I liked",
+   "given": true
+  },
+  {
+   "id": "c2-06",
+   "level": 2,
+   "text": "not as expensive as it was",
+   "given": true
+  },
+  {
+   "id": "c2-07",
+   "level": 2,
+   "text": "more of them than we expected",
+   "given": true
+  },
+  {
+   "id": "c2-08",
+   "level": 2,
+   "text": "as long as it used to",
+   "given": true
+  },
+  {
+   "id": "c2-09",
+   "level": 2,
+   "text": "in the middle of the night",
+   "given": true
+  },
+  {
+   "id": "c2-10",
+   "level": 2,
+   "text": "because of the rain in the morning",
+   "given": true
+  },
+  {
+   "id": "c2-11",
+   "level": 2,
+   "text": "some of the people I work with",
+   "given": true
+  },
+  {
+   "id": "c2-12",
+   "level": 2,
+   "text": "most of what he said to me",
+   "given": true
+  },
+  {
+   "id": "c2-13",
+   "level": 2,
+   "text": "at the start of the week",
+   "given": false
+  },
+  {
+   "id": "c2-14",
+   "level": 2,
+   "text": "to the north of the country",
+   "given": false
+  },
+  {
+   "id": "c2-15",
+   "level": 2,
+   "text": "not much of the budget",
+   "given": false
+  },
+  {
+   "id": "c2-16",
+   "level": 2,
+   "text": "by the end of the day",
+   "given": false
+  },
+  {
+   "id": "c2-17",
+   "level": 2,
+   "text": "in front of the station",
+   "given": false
+  },
+  {
+   "id": "c2-18",
+   "level": 2,
+   "text": "a lot of the time",
+   "given": false
+  },
+  {
+   "id": "c2-19",
+   "level": 2,
+   "text": "on the way to the airport",
+   "given": false
+  },
+  {
+   "id": "c2-20",
+   "level": 2,
+   "text": "for most of the year",
+   "given": false
+  },
+  {
+   "id": "c2-21",
+   "level": 2,
+   "text": "at the back of the room",
+   "given": false
+  },
+  {
+   "id": "c2-22",
+   "level": 2,
+   "text": "as soon as it was over",
+   "given": false
+  },
+  {
+   "id": "c2-23",
+   "level": 2,
+   "text": "in spite of the weather",
+   "given": false
+  },
+  {
+   "id": "c2-24",
+   "level": 2,
+   "text": "all of them at the same time",
+   "given": false
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s001",
+   "text": "Rents in the old part of town have doubled since the tram line opened.",
+   "chains": [
+    "c2-01"
+   ],
+   "level3": true,
+   "given": true
+  },
+  {
+   "id": "s002",
+   "text": "Fresh vegetables from the local market are often cheaper than in supermarkets.",
+   "chains": [],
+   "level3": true,
+   "given": true
+  },
+  {
+   "id": "s003",
+   "text": "The battery on my laptop doesn't last as long as it used to.",
+   "chains": [
+    "c2-08"
+   ],
+   "level3": true,
+   "given": true
+  },
+  {
+   "id": "s004",
+   "text": "Most of the students in my class had never been to the north of the country.",
+   "chains": [
+    "c2-14"
+   ],
+   "level3": true,
+   "given": true
+  },
+  {
+   "id": "s005",
+   "text": "Because of the rain in the morning, none of them wanted to go out of town.",
+   "chains": [
+    "c1-01",
+    "c1-04",
+    "c1-08",
+    "c1-10",
+    "c2-10"
+   ],
+   "level3": true,
+   "given": true
+  },
+  {
+   "id": "s006",
+   "text": "At the end of the month there was not much of the budget left.",
+   "chains": [
+    "c1-02",
+    "c2-04",
+    "c2-15"
+   ],
+   "level3": true,
+   "given": true
+  },
+  {
+   "id": "s007",
+   "text": "One of the things I liked most was the view from the top of the hill.",
+   "chains": [
+    "c2-05"
+   ],
+   "level3": true,
+   "given": true
+  },
+  {
+   "id": "s008",
+   "text": "More of them turned up than we had expected at the start of the week.",
+   "chains": [
+    "c1-21",
+    "c2-13"
+   ],
+   "level3": true,
+   "given": true
+  },
+  {
+   "id": "s009",
+   "text": "We found a small hotel in the old part of town for the rest of the week.",
+   "chains": [
+    "c1-13",
+    "c2-01",
+    "c2-03"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s010",
+   "text": "There is a little café at the top of the hill with a view of the sea.",
+   "chains": [
+    "c2-02"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s011",
+   "text": "We stopped for a while at the top of the hill to look at the lake.",
+   "chains": [
+    "c1-03",
+    "c2-02"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s012",
+   "text": "She stayed at home for the rest of the week because of the cold.",
+   "chains": [
+    "c1-10",
+    "c1-13",
+    "c2-03"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s013",
+   "text": "Most of us get paid at the end of the month, not at the start.",
+   "chains": [
+    "c1-02",
+    "c1-06",
+    "c1-21",
+    "c2-04"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s014",
+   "text": "One of the things I liked about that city was the food in the market.",
+   "chains": [
+    "c2-05"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s015",
+   "text": "The rent is not as expensive as it was when we first moved in.",
+   "chains": [
+    "c2-06"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s016",
+   "text": "Luckily, the train is not as expensive as it was last year.",
+   "chains": [
+    "c2-06"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s017",
+   "text": "There were more of them than we expected at the start of the week.",
+   "chains": [
+    "c1-21",
+    "c2-07",
+    "c2-13"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s018",
+   "text": "We sold more of them than we expected on the first day.",
+   "chains": [
+    "c2-07"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s019",
+   "text": "The trip to work doesn't take as long as it used to since they built the bridge.",
+   "chains": [
+    "c2-08"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s020",
+   "text": "The phone rang in the middle of the night and woke all of them up.",
+   "chains": [
+    "c1-18",
+    "c2-09"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s021",
+   "text": "Some of the neighbours were still awake in the middle of the night.",
+   "chains": [
+    "c2-09"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s022",
+   "text": "The match was cancelled because of the rain in the morning, so we stayed in.",
+   "chains": [
+    "c1-01",
+    "c1-10",
+    "c2-10"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s023",
+   "text": "Some of the people I work with live out of town and drive in every day.",
+   "chains": [
+    "c1-04",
+    "c2-11"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s024",
+   "text": "I went to the concert with some of the people I work with.",
+   "chains": [
+    "c2-11"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s025",
+   "text": "Most of what he said to me was true, but some of it was not.",
+   "chains": [
+    "c1-07",
+    "c2-12"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s026",
+   "text": "I can't remember most of what he said to me at the end of the meeting.",
+   "chains": [
+    "c1-02",
+    "c2-12"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s027",
+   "text": "We drove to the north of the country by the end of the day.",
+   "chains": [
+    "c1-11",
+    "c2-14",
+    "c2-16"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s028",
+   "text": "After the trip, there was not much of the budget left for food.",
+   "chains": [
+    "c2-15"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s029",
+   "text": "I need your answer by the end of the day, as soon as you can.",
+   "chains": [
+    "c1-11",
+    "c1-25",
+    "c2-16"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s030",
+   "text": "Let's meet in front of the station at the end of the afternoon.",
+   "chains": [
+    "c1-02",
+    "c1-09",
+    "c2-17"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s031",
+   "text": "There is a bus stop in front of the station that most of us use.",
+   "chains": [
+    "c1-06",
+    "c1-09",
+    "c2-17"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s032",
+   "text": "A lot of the time, I listen to podcasts on the way to work.",
+   "chains": [
+    "c1-19",
+    "c1-23",
+    "c2-18"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s033",
+   "text": "He works from home a lot of the time because of the traffic.",
+   "chains": [
+    "c1-10",
+    "c1-19",
+    "c2-18"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s034",
+   "text": "We got stuck in traffic on the way to the airport for a while.",
+   "chains": [
+    "c1-03",
+    "c1-23",
+    "c2-19"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s035",
+   "text": "She called me on the way to the airport to say goodbye.",
+   "chains": [
+    "c1-23",
+    "c2-19"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s036",
+   "text": "The museum is closed for most of the year, except in summer.",
+   "chains": [
+    "c2-20"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s037",
+   "text": "It rains in the north for most of the year, so take a coat.",
+   "chains": [
+    "c2-20"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s038",
+   "text": "The students at the back of the room could not hear the teacher.",
+   "chains": [
+    "c1-12",
+    "c2-21"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s039",
+   "text": "I left my bag at the back of the room, next to the door.",
+   "chains": [
+    "c1-12",
+    "c2-21"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s040",
+   "text": "We went home as soon as it was over because it was late.",
+   "chains": [
+    "c1-25",
+    "c2-22"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s041",
+   "text": "As soon as it was over, all of them stood up and left the hall.",
+   "chains": [
+    "c1-18",
+    "c1-25",
+    "c2-22"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s042",
+   "text": "In spite of the weather, the market was full of people in the morning.",
+   "chains": [
+    "c1-01",
+    "c1-28",
+    "c2-23"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s043",
+   "text": "They went hiking in spite of the weather and had a great time.",
+   "chains": [
+    "c1-28",
+    "c2-23"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s044",
+   "text": "The phones started ringing, all of them at the same time.",
+   "chains": [
+    "c1-18",
+    "c2-24"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s045",
+   "text": "I can't answer all of them at the same time, so please wait.",
+   "chains": [
+    "c1-18",
+    "c2-24"
+   ],
+   "level3": true,
+   "given": false
+  },
+  {
+   "id": "s046",
+   "text": "I'll call you in the morning, before I go out of town.",
+   "chains": [
+    "c1-01",
+    "c1-04"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s047",
+   "text": "One of them was broken, so I got a new one out of it.",
+   "chains": [
+    "c1-05",
+    "c1-17"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s048",
+   "text": "There was some of it left, but none of them wanted more of it.",
+   "chains": [
+    "c1-07",
+    "c1-08",
+    "c1-14"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s049",
+   "text": "I waited in front of the bank for a while, then went home.",
+   "chains": [
+    "c1-03",
+    "c1-09"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s050",
+   "text": "By the end of the film, most of us were asleep at the back of the cinema.",
+   "chains": [
+    "c1-06",
+    "c1-11",
+    "c1-12"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s051",
+   "text": "He ate as much as he could, and the food was better than it was last time.",
+   "chains": [
+    "c1-15",
+    "c1-16"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s052",
+   "text": "I'll keep the rest for the rest of the trip, if that's all right.",
+   "chains": [
+    "c1-13"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s053",
+   "text": "There was a lot of noise at the start, but in the end it was fine.",
+   "chains": [
+    "c1-19",
+    "c1-21",
+    "c1-22"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s054",
+   "text": "Each of them brought a bottle as well as something to eat.",
+   "chains": [
+    "c1-20",
+    "c1-26"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s055",
+   "text": "By the time we arrived, they had put the bags on top of the fridge.",
+   "chains": [
+    "c1-24",
+    "c1-27"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s056",
+   "text": "In spite of the noise, the kids slept up to the end of the trip.",
+   "chains": [
+    "c1-28",
+    "c1-29"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s057",
+   "text": "From the start, it was clear that none of them liked the plan.",
+   "chains": [
+    "c1-08",
+    "c1-30"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s058",
+   "text": "It was a lot of work, but in the end each of them got paid.",
+   "chains": [
+    "c1-19",
+    "c1-22",
+    "c1-26"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s059",
+   "text": "We walked out of it as soon as the lights came on.",
+   "chains": [
+    "c1-17",
+    "c1-25"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s060",
+   "text": "I talked to all of them on the way to the meeting.",
+   "chains": [
+    "c1-18",
+    "c1-23"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s061",
+   "text": "It's colder than it was in the morning, and there's more of it to come.",
+   "chains": [
+    "c1-01",
+    "c1-14",
+    "c1-16"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s062",
+   "text": "She sat at the back of the bus for the rest of the journey.",
+   "chains": [
+    "c1-12",
+    "c1-13"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s063",
+   "text": "The price is up to the owner, but it was cheaper from the start.",
+   "chains": [
+    "c1-29",
+    "c1-30"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s064",
+   "text": "I put the box on top of the shelf as well as the lamp.",
+   "chains": [
+    "c1-20",
+    "c1-27"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s065",
+   "text": "By the time I got there, all of them had gone out of town.",
+   "chains": [
+    "c1-04",
+    "c1-18",
+    "c1-24"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s066",
+   "text": "He didn't eat as much as he wanted because of the pain.",
+   "chains": [
+    "c1-10",
+    "c1-15"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s067",
+   "text": "Some of it was missing, so one of them had to go back.",
+   "chains": [
+    "c1-05",
+    "c1-07"
+   ],
+   "level3": false,
+   "given": false
+  },
+  {
+   "id": "s068",
+   "text": "We were in front of the house at the start of the evening.",
+   "chains": [
+    "c1-09",
+    "c1-21"
+   ],
+   "level3": false,
+   "given": false
+  }
+ ]
+}

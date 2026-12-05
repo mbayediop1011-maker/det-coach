@@ -18,13 +18,14 @@ export async function run(ctx, items) {
   const omitted = results.reduce((a, r) => a + r.al.omitted, 0);
   const omittedWords = results.flatMap(r => r.al.ops.filter(o => o.op === 'miss').map(o => o.e.show));
   const notAll = results.filter(r => r.plays < 3);
-  const late = results.filter(r => r.typedDuring === false);
-  const early = results.filter(r => r.leftSec >= 10);
+  // Nouveau protocole : écoute 1 sans toucher au clavier ; ne jamais valider avant la fin du chrono.
+  const during = results.filter(r => r.typedDuring === true);
+  const early = results.filter(r => r.leftSec >= 1);
   // Rappels de méthode, seulement quand c'est mécaniquement détectable.
   const reminders = [];
   if (notAll.length) reminders.push(`Moins de 3 écoutes sur ${notAll.length} phrase(s) sur ${results.length} (${notAll.map(r => r.plays).join(', ')} écoute(s)).`);
-  if (late.length) reminders.push(`Saisie commencée après la fin de la première écoute sur ${late.length} phrase(s) sur ${results.length}.`);
-  if (early.length) reminders.push(`Validé avec 10 s ou plus au chrono sur ${early.length} phrase(s).`);
+  if (during.length) reminders.push(`Saisie commencée pendant la première écoute sur ${during.length} phrase(s) sur ${results.length}.`);
+  if (early.length) reminders.push(`Validé avant la fin du chrono sur ${early.length} phrase(s) sur ${results.length} (${early.map(r => Math.round(r.leftSec) + ' s restantes').join(', ')}).`);
 
   const view = h('div', { class: 'panel' }, h('h3', {}, 'Correction'),
     h('p', { class: 'small muted' }, 'Barré rouge : ce que tu as écrit de faux · vert : le mot attendu · souligné jaune : mot oublié.'),
@@ -56,9 +57,8 @@ function one(ctx, item) {
     const itemAcc = await newItemAccent();
     const lb = listenButton({ maxPlays: 3, onPlay: async n => {
       const p = accentFor(itemAcc).then(acc => { usedAcc = usedAcc || acc; return speak(item.sentence, { accent: acc }); }).then(a => { usedAcc = a; });
-      if (n === 1) setTimeout(() => ta.focus(), 100);
       await p;
-      if (n === 1) firstPlayEnd = performance.now();
+      if (n === 1) { firstPlayEnd = performance.now(); ta.focus(); }
     } });
     ta.addEventListener('input', () => { if (firstInput == null) firstInput = performance.now(); });
     const submit = h('button', { class: 'btn go', html: '<span>Valider</span> <kbd>Ctrl+Entrée</kbd>' });

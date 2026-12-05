@@ -22,7 +22,7 @@ Les durées suivent le guide officiel *Duolingo English Test — Scoring Guide f
 | Fill in the Blanks | 6 phrases, un mot inachevé (début donné), 20 s chacune |
 | Read and Complete | un texte, 23 mots amputés, une case par lettre, 3 min |
 | Interactive Reading | 5 tâches enchaînées, 7 min (8 min si 7 trous ou plus) |
-| Listen and Type | 5 phrases, 3 écoutes maximum, 1 min chacune |
+| Listen and Type | 5 phrases, 3 écoutes maximum, 1 min chacune ; curseur placé dans la zone de texte seulement après l'écoute 1 |
 | Interactive Listening | Listen and Complete + Listen and Respond (6 min 30), puis résumé (75 s, chrono séparé) |
 | Dictée longue *(hors test)* | 10 phrases, exactement 2 écoutes imposées, saisie possible pendant l'audio, score du 1er passage séparé. Trois niveaux de longueur (voir plus bas) |
 | Write About the Photo | 3 photos, 1 min chacune |
@@ -39,7 +39,7 @@ Tout est dans `content/`. Aucun fichier de code n'est à toucher.
 
 ### `content/consignes.json`
 
-Une entrée par exercice, affichée avant chaque exercice en 5 blocs. Une entrée vide affiche « Consignes pas encore écrites par ton professeur ». La clé `summarize-the-conversation` est une étape d'`interactive-listening` : elle s'affiche dans l'écran de consignes de cet exercice, sous « Étape 3 ».
+Une entrée par exercice, affichée avant chaque exercice en 5 blocs. Une entrée vide affiche « Consignes pas encore écrites par ton professeur ». Le champ facultatif `objectif_texte` s'affiche dans le bloc 5, au-dessus du repère chiffré. La clé `summarize-the-conversation` est une étape d'`interactive-listening` : elle s'affiche dans l'écran de consignes de cet exercice, sous « Étape 3 ».
 
 ```json
 "read-and-complete": {
@@ -129,6 +129,17 @@ Lancer `python3 tools/build-sw.py` pour mettre à jour la liste des fichiers dis
 - **Erreur de découpage** : comptée seulement là où quelque chose est écrit des deux côtés de la frontière. Exemples : *pickedit* pour *picked it*, *setup* pour *set up*, *re port* pour *report*, et les formes réduites écrites en un mot (*wanna, gonna, lotta*…).
 - **Taux d'omission** : mots attendus absents de la réponse, divisés par le nombre de mots attendus. Un mot omis n'est pas une erreur de découpage.
 - **Position du décrochage** : rang, dans la phrase, du dernier mot juste avant la première série de 2 mots attendus perdus d'affilée (omis ou remplacés par un mot sans rapport). Une faute d'orthographe proche ou un collage ne fait pas décrocher. Pour chaque séance : nombre de phrases qui décrochent, rang moyen, et part moyenne de la phrase tenue (une phrase qui ne décroche pas compte pour 100 %). Le seuil de 2 mots est `COLLAPSE_RUN` dans `js/compare.js`.
+
+## Entraînement ciblé : les mots-outils (hors test)
+
+Exercice de remédiation, distinct des épreuves du DET, pour les **chaînes de petits mots non accentués** (in the, of the, have, than…) perdues d'un bloc en dictée. Accessible depuis la section « Entraînement ciblé » de l'accueil. Séries de 8 items, choix d'accent et de vitesse.
+
+- **Écran d'explication** « Pourquoi tu ne les entends pas » (formes faibles) : affiché avant le premier essai, puis accessible à tout moment.
+- **Mode 1 — Reconnaître** (proposé par défaut au premier usage) : la phrase s'affiche, les mots-outils sont des cases vides ; 3 écoutes, 90 s ; on ne tape que les trous. Chaque trou est noté juste / faux / vide.
+- **Mode 2 — Transcrire** : rien ne s'affiche ; 3 écoutes, 45 s. Niveau 1 = chaînes de 3 à 4 mots seules, niveau 2 = 5 à 7 mots seules, niveau 3 = chaînes insérées dans une phrase complète. On passe au niveau suivant à 90 % de mots-outils justes sur une série.
+- **Rapport** : mots-outils justes / total, mots manqués par catégorie (articles, prépositions, auxiliaires, pronoms et quantifieurs, autres), catégorie la plus faible, comparaison avec la série précédente (même mode, même niveau). Courbe du pourcentage de mots-outils justes dans l'historique.
+- **Contrôle différé** : chaque chaîne travaillée revient 48 à 72 h plus tard, dans une phrase différente de la première fois (une même phrase peut contrôler plusieurs chaînes). Le rapport indique pour chacune « passée » ou « non passée ».
+- **Contenu** : `content/mots-outils.json` (54 chaînes, 68 phrases ; les chaînes et phrases fournies par le professeur sont marquées `given`). Le lexique des mots-outils par catégorie est dans `categories`. Après avoir ajouté des phrases, lancer `python3 tools/build-mo.py`, qui recalcule les chaînes contenues dans chaque phrase et signale les chaînes présentes dans moins de 2 phrases.
 
 ## Contrôle différé (transfert)
 

@@ -11,6 +11,7 @@ import { speak, cancelSpeech, pickVoices, voicesReady, getRate, setRate, ttsSupp
 import { getAudioCtx } from './audio.js';
 import { accentControl as accentPicker } from './exercises/common.js';
 import { runExam } from './exam.js';
+import * as MO from './motsOutils.js';
 import { dicteeLevel, itemLevel, criterionText, rangeText, LEVEL_UP_PCT } from './levels.js';
 import { checkStatus, transferStats, freshItems, verdict, WINDOW_MIN_H, WINDOW_MAX_H } from './delayed.js';
 
@@ -94,7 +95,7 @@ async function homeView() {
     const gap = (last.primary - o.objectif) / Math.max(1, Math.abs(o.objectif));
     if (gap < 0 && (!weak || gap < weak.gap)) weak = { ex, gap, last, o };
   }
-  const neverDone = EXERCISES.filter(ex => !lastBy[ex.id]);
+  const neverDone = EXERCISES.filter(ex => !lastBy[ex.id] && !ex.custom);
 
   const hero = h('div', { class: 'hero' },
     h('div', { class: 'hero-main' },
@@ -148,6 +149,10 @@ async function homeView() {
 
   // Compteurs « items vus sur N » (asynchrones pour ne pas retarder l'affichage).
   for (const ex of EXERCISES) {
+    if (ex.custom) {
+      MO.moLevel().then(L => { const el = view.querySelector(`[data-seen="${ex.id}"]`); if (el) el.textContent = `Transcrire : niveau ${L.level}/3`; }).catch(() => {});
+      continue;
+    }
     loadItems(ex).then(async items => {
       let prefix = '';
       if (ex.id === 'dictee-longue') {
@@ -175,6 +180,8 @@ function lastLabel(ex, last, o) {
 }
 
 async function openExercise(id) {
+  const ex = byId(id);
+  if (ex && ex.custom) return go(ex.route);
   const hidden = await getPref('hideBrief:' + id, false);
   go(hidden ? 'run/' + id : 'brief/' + id);
 }
@@ -200,6 +207,7 @@ function subSteps(id, consignes, block) {
 async function briefView(id) {
   const ex = byId(id);
   if (!ex) return go('home');
+  if (ex.custom) return go(ex.route);
   const [consignes, objectifs, sessions] = await Promise.all([loadConsignes(), loadObjectifs(), sessionsOf(id)]);
   const c = consignes[id] || {};
   const o = objectiveOf(objectifs, id);
@@ -215,14 +223,15 @@ async function briefView(id) {
       const own = list.some(x => /(^|\s)\d+\.\s/.test(x));
       b.append(h(own ? 'ul' : 'ol', { class: own ? 'own-num' : '' }, list.map(x => h('li', { html: mdInline(x) }))));
     }
-    else if ((String(content).match(/(^|\s)\d\)\s/g) || []).length >= 2) {
-      const parts = String(content).split(/(?=(?:^|\s)\d\)\s)/).map(x => x.trim()).filter(Boolean);
+    else if ((String(content).match(/(^|\s)\d\)\s/g) || []).length >= 2 || (String(content).match(/ÉCOUTE \d —/g) || []).length >= 2) {
+      const parts = String(content).split(/(?=(?:^|\s)(?:\d\)\s|ÉCOUTE \d —))/).map(x => x.trim()).filter(Boolean);
       b.append(h('ul', { class: 'own-num' }, parts.map(x => h('li', { html: mdInline(x) }))));
     }
     else b.append(h('div', { html: mdInline(content) }));
     return b;
   };
   const goal = h('div', { class: 'block' }, h('div', { class: 'bt' }, '5 · Ton objectif'),
+    c.objectif_texte ? h('p', { style: { margin: '0 0 10px', fontWeight: 700 }, html: mdInline(c.objectif_texte) }) : null,
     o
       ? h('div', { class: 'goal' },
         h('div', { class: 'g target' }, h('div', { class: 'v' }, fmtNum(o.objectif)), h('div', { class: 'k' }, 'objectif · ' + (o.metrique || ex.metric))),
@@ -368,6 +377,7 @@ export async function runOne(ex, { exam = false, count = null, onQuit = null, tr
 async function runView(id) {
   const ex = byId(id);
   if (!ex) return go('home');
+  if (ex.custom) return go(ex.route);
   try {
     const s = await runOne(ex);
     if (s) go('result/' + s.id);
@@ -376,6 +386,9 @@ async function runView(id) {
     mount(h('section', { class: 'panel' }, h('h2', {}, 'Oups'), h('p', {}, String(err.message || err)), h('button', { class: 'btn', 'data-nav': 'home' }, 'Accueil')));
   }
 }
+
+// ---------- Entraînement ciblé : les mots-outils ----------
+function moDeps() { return { mount, go, setKeys, exerciseShell, onCleanup, toast }; }
 
 // ---------- Contrôle différé ----------
 async function delayedView(originalId) {
@@ -428,7 +441,7 @@ async function transfersView() {
   view.append(h('h2', { class: 'mt' }, 'Contenus neufs disponibles'), h('p', { class: 'muted small' }, 'Le contrôle différé n’utilise que des contenus jamais servis. Quand le stock d’un exercice est trop bas, il faut en écrire de nouveaux.'), stock);
   mount(view);
   setKeys({ Escape: () => go('home') });
-  for (const ex of EXERCISES) {
+  for (const ex of EXERCISES.filter(e => !e.custom)) {
     const fresh = await freshItems(ex, null).catch(() => []);
     const low = fresh.length < ex.perRun;
     stock.append(h('div', { class: 'item ' + (low ? 'bad' : 'ok') }, h('b', {}, ex.name), ` — ${fresh.length} contenu(s) jamais vu(s)${low ? ` · insuffisant pour un contrôle (il en faut ${ex.perRun})` : ''}`));
@@ -715,6 +728,10 @@ async function router() {
     if (route === 'mic') return await micView(arg ? arg + (arg2 ? '/' + arg2 : '') : null);
     if (route === 'exam') return await examView(arg || 'full');
     if (route === 'delayed') return await delayedView(arg);
+    if (route === 'mo') return await MO.hubView(moDeps());
+    if (route === 'mo-explain') return await MO.explainView(moDeps(), arg ? arg + (arg2 ? '/' + arg2 : '') : null);
+    if (route === 'mo-run') return await MO.runSeries(moDeps(), { mode: Number(arg) === 2 ? 2 : 1 });
+    if (route === 'mo-check') return await MO.runSeries(moDeps(), { check: true });
     if (route === 'transfers') return await transfersView();
     return await homeView();
   } catch (err) {

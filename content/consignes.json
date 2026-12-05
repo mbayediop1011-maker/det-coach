@@ -35,16 +35,11 @@
     "piege": "Le 26 novembre : « Why did customers come? » → tu as surligné le passage sur le journaliste, qui dit COMMENT ils ont appris, pas POURQUOI ils sont venus. 0 sur 2, répondu en 15 secondes, avec 2 min 11 s encore au chrono."
   },
   "listen-and-type": {
-    "format": "Une phrase dictée, jusqu'à 20 mots. Trois écoutes maximum, à ton choix. 60 secondes pour écrire.",
-    "mesure": "Ta perception des frontières de mots sous contrainte de temps. Chaque mot exact compte.",
-    "methode": [
-      "Écris PENDANT l'audio, dès la première écoute. Attendre la fin te coûte la moitié de la phrase.",
-      "Prends tes trois écoutes, toujours, même si tu crois avoir fini après deux.",
-      "Pose les mots porteurs d'abord, remplis les petits mots ensuite.",
-      "Les nombres en lettres : five o'clock, jamais 5 o'clock.",
-      "Relis ton orthographe avant de valider."
-    ],
-    "piege": "Deux familles. Les mots-outils collés — at, about, a lot, worth — sept de tes neuf omissions du 22 novembre. Et les terminaisons : le -S de la 3e personne, le -S du pluriel, le -ED du passé, ratés quatre fois en cinq phrases le 24."
+    "format": "Tu entends une phrase et tu la tapes. 1 minute au total, 3 écoutes possibles, 20 mots maximum. L'audio peut être en accent américain ou britannique.",
+    "mesure": "Le décodage précis : les mots exacts, dans l'ordre, avec leurs terminaisons et leur orthographe. Pas le sens global. C'est l'épreuve qui alimente le plus directement le sous-score Listening.",
+    "methode": "ÉCOUTE 1 — ne touche pas au clavier. Écoute la phrase jusqu'au bout. Puis écris les mots que tu as attrapés, SÉPARÉS PAR DES BLANCS. N'écris surtout pas une phrase lisse et continue : une phrase qui se tient est déjà 'finie', donc tu ne chercheras plus rien. Écris par exemple : rent ___ ___ double ___ tram line ___ . Chaque blanc devient un emplacement à remplir. ÉCOUTE 2 — tape au fur et à mesure, en comblant les blancs. ÉCOUTE 3 — ne cherche QUE les petits mots et les terminaisons : a, the, of, to, in, for, than, have, been, et les -s et -ed.",
+    "piege": "1) LES CHAÎNES DE PETITS MOTS. Tu ne perds pas des mots au hasard : tu perds des blocs entiers. Mesure du 5 décembre : sur 'Rents in the old part of town have doubled', tu as gardé 1 mot sur 14, et les huit omissions formaient une seule chaîne. Quand tu entends un mot plein, demande-toi toujours s'il y avait un petit mot collé devant ou derrière. Il y en a presque toujours un. 2) L'ORTHOGRAPHE. Tu transcris ce que tu entends au lieu d'écrire le mot que tu connais : musium, thowsend, wather, wammer, guitare. Au moment de taper un mot courant, arrête d'écouter et écris le mot. 3) LES TERMINAISONS. Le -s du pluriel et de la troisième personne, le -ed du passé. Relis ta phrase en ne te demandant QUE ça.",
+    "objectif_texte": "Tous les mots, dans l'ordre. Et les 60 secondes utilisées sur chaque phrase : tu ne valides JAMAIS avant que le chronomètre soit à zéro, surtout sur une phrase qui résiste — c'est celle-là qui a le plus besoin des dernières secondes."
   },
   "interactive-listening": {
     "format": "Trois tâches sur un même scénario. Listen and Complete (audio réécoutable à volonté) et Listen and Respond (5 ou 6 répliques) PARTAGENT 6 min 30. Puis Summarize the Conversation, chronomètre SÉPARÉ de 75 secondes. Le temps ne se reporte pas.",

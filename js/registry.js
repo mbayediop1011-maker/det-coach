@@ -7,6 +7,7 @@ export const SKILLS = {
   write: { name: 'Écriture', cls: 'sk-write' },
   speak: { name: 'Oral', cls: 'sk-speak' },
   extra: { name: 'Entraînement en plus', cls: 'sk-extra' },
+  target: { name: 'Entraînement ciblé', cls: 'sk-target' },
 };
 
 export const EXERCISES = [
@@ -23,6 +24,7 @@ export const EXERCISES = [
   { id: 'speak-about-the-photo', name: 'Speak About the Photo', fr: 'Décrire une photo à l’oral', skill: 'speak', icon: 'sphoto', file: 'photos', perRun: 1, module: 'speakTasks', metric: 'mots en 90 s', unit: ' mots', time: '20 s + 90 s' },
   { id: 'read-then-speak', name: 'Read Then Speak', fr: 'Lire un sujet, puis parler', skill: 'speak', icon: 'rspeak', file: 'read-then-speak.json', perRun: 1, module: 'speakTasks', metric: 'mots en 90 s', unit: ' mots', time: '20 s + 90 s' },
   { id: 'interactive-speaking', name: 'Interactive Speaking', fr: 'Répondre à des questions orales', skill: 'speak', icon: 'ispeak', file: 'interactive-speaking.json', perRun: 2, module: 'interactiveSpeaking', metric: 'mots par réponse de 35 s', unit: ' mots', time: '6 à 8 × 35 s' },
+  { id: 'mots-outils', name: 'Les mots-outils', fr: 'Entendre les petits mots collés', skill: 'target', icon: 'mo', file: 'mots-outils.json', perRun: 8, module: null, metric: '% de mots-outils justes', unit: ' %', time: 'séries de 8', custom: true, route: 'mo' },
   { id: 'speaking-sample', name: 'Speaking Sample', fr: 'Parler longuement', skill: 'speak', icon: 'ssample', file: 'speaking-sample.json', perRun: 1, module: 'speakTasks', metric: 'mots par minute sur 3 min', unit: ' mots/min', time: '30 s + 3 min' },
 ];
 
