@@ -373,6 +373,7 @@ export async function runOne(ex, { exam = false, count = null, onQuit = null, tr
     claude: res.claude || [],
     data: res.data || {},
     viewHtml: res.view ? res.view.outerHTML : '',
+    headline: res.headline || null,
     objectiveAtTime: objective ? Number(objective.objectif) : null,
   };
   if (delayedOf) {
@@ -489,6 +490,7 @@ export async function resultView(sessionId, { embedded = false } = {}) {
       objective ? null : h('p', { class: 'small faint mt' }, 'Objectif pas encore fixé par ton professeur.'),
       objective && objectifsAll._note ? h('p', { class: 'small faint mt' }, objectifsAll._note) : null)));
 
+  if (s.headline) view.insertBefore(h('div', { class: 'headline ' + (s.headline.bad ? 'bad' : 'ok') }, (s.headline.bad ? '⚠️ ' : '✅ ') + s.headline.text), view.children[1] || null);
   if (s.delayedOf) {
     const ok = s.verdict === 'Transfert confirmé';
     view.append(h('div', { class: 'panel transfer ' + (ok ? 'ok' : 'bad') },

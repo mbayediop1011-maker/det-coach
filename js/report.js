@@ -22,6 +22,7 @@ export function buildReport(ex, session, objective, objectifs = {}) {
   const L = [];
   L.push(`## ${ex.name}${session.exam ? ' (examen blanc)' : ''}${session.delayedOf ? ' (contrôle différé)' : ''} — ${fmtDate(session.date)}`);
   L.push('');
+  if (session.headline) { L.push(`**${session.headline.bad ? '⚠ ' : ''}${session.headline.text}**`); L.push(''); }
   L.push(`- Date : ${fmtDate(session.date)}`);
   L.push(`- Exercice : ${ex.name}`);
   if (session.itemIds && session.itemIds.length) L.push(`- Items : ${session.itemIds.join(', ')}`);

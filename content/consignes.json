@@ -48,10 +48,11 @@
     "piege": "Le 26 novembre : « added » au lieu de « adapt » dans une phrase sur des espèces et des habitats. Le 16 : « commotion » pour « companies ». Le 22 : « aim » pour « are ». Trois fois le même réflexe — tu apparies par la forme au lieu de lire le sens."
   },
   "read-and-complete": {
-    "format": "Un passage de 70 à 100 mots dont un mot sur deux est amputé : les premières lettres sont données, le reste en cases. 3 minutes.",
-    "mesure": "Pas ton vocabulaire : ta capacité à prédire le mot à partir du sens de la phrase.",
-    "methode": "1) Lis le texte en entier, rapidement, 15 secondes maximum, pour comprendre le sujet. Duolingo recommande explicitement cette lecture. 2) Puis remplis les trous d'une ou deux lettres, qui sont presque toujours des mots grammaticaux. 3) Puis les trous de trois lettres. 4) Puis reviens aux trous difficiles en t'appuyant sur le sens de la phrase. 5) Garde 15 secondes pour relire.",
-    "piege": "Ne reste pas bloqué sur un trou difficile. Chaque trou vaut autant."
+    "format": "Un texte s'affiche. Dans certains mots, des lettres manquent et sont remplacées par des tirets. Tu complètes. 3 minutes, 3 à 6 paragraphes courts, une vingtaine de mots à compléter.",
+    "mesure": "Ta capacité à reconnaître un mot à partir de son début et du contexte de la phrase. C'est du Reading.",
+    "methode": "1. LIS LE TITRE. Deux secondes, pas plus. Il te donne le sujet, et le sujet rend la moitié des mots devinables. Ne lis pas le texte entier : tu n'as pas le temps.\n\n2. PASSE 1 — 90 secondes. Tu remplis TOUT CE QUI VIENT EN MOINS DE CINQ SECONDES, dans l'ordre du texte. Dès qu'un trou résiste, tu passes immédiatement au suivant. Tu n'as pas le droit de t'arrêter sur un mot.\n\n3. PASSE 2 — 75 secondes. Tu reviens sur les résistants, en t'appuyant sur le sens de la phrase et sur le nombre de tirets.\n\n4. PASSE 3 — 15 secondes. TU REMPLIS TOUT CE QUI EST ENCORE VIDE, même au hasard, à partir du préfixe.",
+    "piege": "1) TU LAISSES DES TROUS VIDES. Le 7 décembre : six vides sur vingt-trois. UN TROU VIDE ET UN TROU FAUX VALENT EXACTEMENT LA MÊME CHOSE : ZÉRO. Donc un trou vide est toujours une erreur de méthode, jamais un choix. Devine : 'sha___' peut être share, shape, sharp — une chance sur trois vaut mieux que zéro.\n\n2) TU T'ACHARNES SUR UN MOT DIFFICILE. Chaque trou vaut autant que les autres. Cinq secondes, et tu passes.\n\n3) L'ORTHOGRAPHE ANNULE LE MOT ENTIER. Le 7 décembre : 'hunddred' pour hundreds, 'professionnel' pour professionals. Le français double des consonnes que l'anglais ne double pas, et tu oublies le -S du pluriel. Compte les tirets : leur nombre te dit combien de lettres manquent, et donc si le S y est.",
+    "objectif_texte": "Mieux que 65 %, qui est ton meilleur score. Et surtout : ZÉRO TROU VIDE. C'est la première chose que le rapport doit vérifier."
   },
   "interactive-reading": {
     "format": "Un passage long suivi de cinq étapes : compléter des phrases, choisir la phrase manquante, surligner la réponse, identifier l'idée principale, titrer le passage. 7 à 8 minutes.",
