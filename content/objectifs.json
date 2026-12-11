@@ -74,7 +74,7 @@
   },
   "summarize-the-conversation": {
     "metrique": "mots en 75 s",
-    "objectif": 25,
+    "objectif": 32,
     "actuel": null
   }
 }
