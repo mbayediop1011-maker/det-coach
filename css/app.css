@@ -306,6 +306,10 @@ details.fold summary{cursor:pointer;font-weight:800;padding:12px 0}
 .headline.bad{background:rgba(251,113,133,.16);border:2px solid var(--bad);color:#fecdd3}
 .headline.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.5);color:var(--ok)}
 
+/* Listen and Type : phrase validée avec moins de trois écoutes */
+.item.few-plays{border:2px solid var(--bad);background:rgba(251,113,133,.08)}
+.few-plays-tag{color:var(--bad);font-weight:900;font-size:13px;margin-bottom:4px}
+
 /* Contrôle différé */
 .panel.transfer{margin-bottom:14px;border-width:2px}
 .panel.transfer.ok{border-color:rgba(52,211,153,.6)}

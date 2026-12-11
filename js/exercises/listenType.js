@@ -22,6 +22,10 @@ export async function run(ctx, items) {
   const thirds = [0, 0, 0];
   for (const r of results) for (const o of r.al.ops) if (o.op === 'miss') thirds[Math.min(2, Math.floor(o.ei / r.al.total * 3))]++;
   const lastThirdShare = omitted ? thirds[2] / omitted : 0;
+  const firstThirdShare = omitted ? thirds[0] / omitted : 0;
+  let thanTot = 0, thanOk = 0;
+  for (const r of results) for (const o of r.al.ops) if (o.e && o.e.n === 'than') { thanTot++; if (o.op === 'ok') thanOk++; }
+  const fewPlays = results.map((r, i) => ({ ...r, i })).filter(r => r.plays < 3);
   // Le -s dans les deux sens : oublié (sales → sale) ou ajouté (several → severals).
   const sErr = { missing: [], extra: [] };
   for (const r of results) for (const o of r.al.ops) if (o.op === 'sub') {
@@ -36,6 +40,8 @@ export async function run(ctx, items) {
   const reminders = [];
   if (notAll.length) reminders.push(`Moins de 3 écoutes sur ${notAll.length} phrase(s) sur ${results.length} (${notAll.map(r => r.plays).join(', ')} écoute(s)).`);
   if (endNotFirst.length) reminders.push(`Fin de phrase pas écrite en premier après l'écoute 1 sur ${endNotFirst.length} phrase(s) sur ${results.length}.`);
+  if (omitted >= 2 && firstThirdShare >= 0.5) reminders.push(`${thirds[0]} omission(s) sur ${omitted} dans le premier tiers de la phrase.`);
+  if (thanTot > thanOk) reminders.push(`THAN perdu ${thanTot - thanOk} fois sur ${thanTot}.`);
   if (omitted >= 2 && lastThirdShare >= 0.5) reminders.push(`${thirds[2]} omission(s) sur ${omitted} dans le dernier tiers de la phrase.`);
   if (sErr.missing.length + sErr.extra.length) reminders.push(`Erreurs de -s : ${sErr.missing.length} oublié(s), ${sErr.extra.length} en trop.`);
   if (during.length) reminders.push(`Saisie commencée pendant la première écoute sur ${during.length} phrase(s) sur ${results.length}.`);
@@ -43,7 +49,8 @@ export async function run(ctx, items) {
 
   const view = h('div', { class: 'panel' }, h('h3', {}, 'Correction'),
     h('p', { class: 'small muted' }, 'Barré rouge : ce que tu as écrit de faux · vert : le mot attendu · souligné jaune : mot oublié.'),
-    h('div', { class: 'items' }, results.map(r => h('div', { class: 'item ' + (r.al.exact ? 'ok' : r.text.trim() ? 'bad' : 'empty') },
+    h('div', { class: 'items' }, results.map(r => h('div', { class: 'item ' + (r.al.exact ? 'ok' : r.text.trim() ? 'bad' : 'empty') + (r.plays < 3 ? ' few-plays' : '') },
+      r.plays < 3 ? h('div', { class: 'few-plays-tag' }, `⚠ Validée avec ${r.plays} écoute${r.plays > 1 ? 's' : ''} seulement — les trois écoutes, sans exception`) : null,
       h('div', { class: 'lbl' }, `${r.al.exact ? 'phrase exacte' : `${r.al.correct}/${r.al.total} mots`}${r.al.omitted ? ` · ${r.al.omitted} omis` : ''}${r.accent ? ` · accent ${ACC_SHORT[r.accent]}` : ''} · ${r.plays} écoute(s) · ${fmtNum(r.secs, 0)} s · ${r.plays === 0 ? 'aucune écoute' : r.typedDuring == null ? 'rien écrit' : r.typedDuring ? 'écrit pendant l’audio' : 'écrit après l’audio'}`),
       h('div', { class: 'diff', html: diffHtml(r.al.ops) }),
       r.al.exact ? null : h('div', { class: 'small muted' }, 'Attendu : ' + r.sentence)))));
@@ -54,11 +61,11 @@ export async function run(ctx, items) {
     primary: exact,
     reminders,
     sections: [
-      { title: 'Synthèse', body: `- Phrases exactes : ${exact}/${results.length} · mots justes : ${wordsOk}/${wordsTot} (${fmtNum(wordsTot ? wordsOk / wordsTot * 100 : 0, 1)} %)\n- Omissions : ${omitted}${omittedWords.length ? ` (${omittedWords.join(', ')})` : ''}\n- Omissions par tiers de phrase : début ${thirds[0]} · milieu ${thirds[1]} · fin ${thirds[2]}${omitted ? ` (${Math.round(lastThirdShare * 100)} % dans le dernier tiers)` : ''}\n- Erreurs de -s : ${sErr.missing.length} oublié(s)${sErr.missing.length ? ' (' + sErr.missing.join(', ') + ')' : ''} · ${sErr.extra.length} en trop${sErr.extra.length ? ' (' + sErr.extra.join(', ') + ')' : ''}\n- Fin de phrase écrite en premier après l'écoute 1 : ${results.filter(r => r.endFirst).length}/${results.filter(r => r.endFirst != null).length}\n- Écoutes utilisées : ${results.map(r => r.plays).join(', ')}\n- Saisie commencée pendant la première écoute : ${results.filter(r => r.typedDuring).length}/${results.length}\n- Temps restant à la validation : ${results.map(r => Math.round(r.leftSec) + ' s').join(', ')}` },
-      { title: 'Détail par phrase', body: results.map((r, i) => `${i + 1}. ${r.al.exact ? 'EXACTE' : `${r.al.correct}/${r.al.total} mots`} — ${r.al.omitted} omis — accent ${r.accent ? ACC_SHORT[r.accent] : '—'} — ${r.plays} écoute(s) — ${r.plays === 0 ? 'aucune écoute' : r.typedDuring == null ? 'rien écrit' : r.typedDuring ? 'écrit pendant l’audio' : 'écrit après l’audio'} — ${fmtNum(r.secs, 1)} s\n   - Attendu : ${r.sentence}\n   - Donné : ${r.text.trim() || '(vide)'}${r.al.exact ? '' : `\n   - Écarts : ${diffText(r.al.ops)}`}`).join('\n') },
+      { title: 'Synthèse', body: `- Phrases exactes : ${exact}/${results.length} · mots justes : ${wordsOk}/${wordsTot} (${fmtNum(wordsTot ? wordsOk / wordsTot * 100 : 0, 1)} %)\n- Omissions : ${omitted}${omittedWords.length ? ` (${omittedWords.join(', ')})` : ''}\n- Omissions par tiers de phrase : début ${thirds[0]} · milieu ${thirds[1]} · fin ${thirds[2]}${omitted ? ` (${Math.round(lastThirdShare * 100)} % dans le dernier tiers)` : ''}\n- Comparatifs dans la phrase : ${thanTot} — THAN restitué : ${thanOk}/${thanTot}\n- Phrases validées avec moins de trois écoutes : ${fewPlays.length}${fewPlays.length ? ' (' + fewPlays.map(r => `phrase ${r.i + 1} : ${r.plays}`).join(', ') + ')' : ''}\n- Erreurs de -s : ${sErr.missing.length} oublié(s)${sErr.missing.length ? ' (' + sErr.missing.join(', ') + ')' : ''} · ${sErr.extra.length} en trop${sErr.extra.length ? ' (' + sErr.extra.join(', ') + ')' : ''}\n- Fin de phrase écrite en premier après l'écoute 1 : ${results.filter(r => r.endFirst).length}/${results.filter(r => r.endFirst != null).length}\n- Écoutes utilisées : ${results.map(r => r.plays).join(', ')}\n- Saisie commencée pendant la première écoute : ${results.filter(r => r.typedDuring).length}/${results.length}\n- Temps restant à la validation : ${results.map(r => Math.round(r.leftSec) + ' s').join(', ')}` },
+      { title: 'Détail par phrase', body: results.map((r, i) => `${i + 1}. ${r.plays < 3 ? '⚠ MOINS DE TROIS ÉCOUTES — ' : ''}${r.al.exact ? 'EXACTE' : `${r.al.correct}/${r.al.total} mots`} — ${r.al.omitted} omis — accent ${r.accent ? ACC_SHORT[r.accent] : '—'} — ${r.plays} écoute(s) — ${r.plays === 0 ? 'aucune écoute' : r.typedDuring == null ? 'rien écrit' : r.typedDuring ? 'écrit pendant l’audio' : 'écrit après l’audio'} — ${fmtNum(r.secs, 1)} s\n   - Attendu : ${r.sentence}\n   - Donné : ${r.text.trim() || '(vide)'}${r.al.exact ? '' : `\n   - Écarts : ${diffText(r.al.ops)}`}`).join('\n') },
     ],
     view,
-    data: { wordsPct: wordsTot ? wordsOk / wordsTot * 100 : 0, omitted, omitThirds: thirds, sMissing: sErr.missing.length, sExtra: sErr.extra.length },
+    data: { wordsPct: wordsTot ? wordsOk / wordsTot * 100 : 0, omitted, omitThirds: thirds, thanTot, thanOk, fewPlays: fewPlays.length, sMissing: sErr.missing.length, sExtra: sErr.extra.length },
   };
 }
 

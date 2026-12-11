@@ -22,7 +22,7 @@ Les durées suivent le guide officiel *Duolingo English Test — Scoring Guide f
 | Fill in the Blanks | 6 phrases, un mot inachevé (début donné), 20 s chacune |
 | Read and Complete | un texte, 23 mots amputés, une case par lettre, 3 min |
 | Interactive Reading | 5 tâches enchaînées, 7 min (8 min si 7 trous ou plus) |
-| Listen and Type | 5 phrases, 3 écoutes maximum, 1 min chacune ; curseur placé dans la zone de texte seulement après l'écoute 1. Rapport : omissions par tiers de phrase, erreurs de -s (oubliés / en trop), fin de phrase écrite en premier ou non (premier jet = ce qui est tapé dans les 5 s suivant la première frappe après l'écoute 1, ou au plus tard au lancement de l'écoute 2) |
+| Listen and Type | 5 phrases, 3 écoutes maximum, 1 min chacune ; curseur placé dans la zone de texte seulement après l'écoute 1. Rapport : omissions par tiers de phrase, comparatifs et THAN restitué (comparatifs = occurrences de « than » dans les phrases attendues), phrases validées avec moins de trois écoutes (en rouge), erreurs de -s (oubliés / en trop), fin de phrase écrite en premier ou non (premier jet = ce qui est tapé dans les 5 s suivant la première frappe après l'écoute 1, ou au plus tard au lancement de l'écoute 2) |
 | Interactive Listening | Listen and Complete + Listen and Respond (6 min 30), puis résumé (75 s, chrono séparé) |
 | Dictée longue *(hors test)* | 10 phrases, exactement 2 écoutes imposées, saisie possible pendant l'audio, score du 1er passage séparé. Trois niveaux de longueur (voir plus bas) |
 | Write About the Photo | 3 photos, 1 min chacune |
