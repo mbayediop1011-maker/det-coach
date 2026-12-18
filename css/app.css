@@ -197,6 +197,7 @@ button.mini-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,
 .wchip{padding:6px 12px;border-radius:999px;font-size:15px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 .wchip.bad{border-color:rgba(251,113,133,.5)} .wchip.empty{border-color:rgba(251,191,36,.5)}
 .wchip s{color:var(--bad)}
+.wchip .len-bad{color:var(--bad);font-weight:800}
 .lbl-row{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1px}
 .lbl-row.bad{color:var(--bad)} .lbl-row.empty{color:var(--warn)}
 .gap .fix{font-family:var(--font);font-size:13px;font-weight:800;color:var(--ok);margin-left:4px;vertical-align:super}
