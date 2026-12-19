@@ -298,10 +298,18 @@ export async function writePhase(ctx, area, seconds, { label = 'Temps restant', 
   area.replaceChildren(h('div', {}, above, t.el, ta, canSubmitEarly ? h('div', { class: 'row end mt' }, submit) : null));
   const samples = [{ t: 0, w: 0 }];
   let lastKey = 0, firstKey = null, maxGap = 0, maxGapAt = null;
+  // Écriture proprement dite (ajout en fin de texte) contre retouches (curseur ailleurs, effacement) :
+  // sert à mesurer le balayage final de Write About the Photo.
+  let lastAppend = null, prevLen = 0, editsAfter = 0;
+  const gaps = [];
   const iv = setInterval(() => samples.push({ t: Math.round(t.elapsed * 10) / 10, w: countWords(ta.value) }), 2000);
   ta.addEventListener('input', () => {
     const now = t.elapsed;
     if (firstKey != null && now - lastKey > maxGap) { maxGap = now - lastKey; maxGapAt = lastKey; }
+    if (firstKey != null) gaps.push({ at: lastKey, len: now - lastKey, end: now });
+    const appended = ta.value.length > prevLen && ta.selectionStart === ta.value.length;
+    if (appended) { lastAppend = now; editsAfter = 0; } else editsAfter++;
+    prevLen = ta.value.length;
     lastKey = now; if (firstKey == null) firstKey = now;
   });
   ctx.onCleanup(() => { t.stop(); clearInterval(iv); });
@@ -325,6 +333,14 @@ export async function writePhase(ctx, area, seconds, { label = 'Temps restant', 
           let gap = maxGap, at = maxGapAt;
           if (firstKey != null && used >= seconds - 0.05 && used - lastKey > gap) { gap = used - lastKey; at = lastKey; }
           return { maxPauseSec: firstKey == null ? null : gap, maxPauseAtSec: at };
+        })(),
+        // Dernière frappe d'écriture, balayage (temps entre elle et la fin), retouches pendant ce temps,
+        // plus longue pause AVANT la dernière frappe d'écriture (le balayage final n'est pas une pause).
+        lastAppendSec: lastAppend, scanSec: lastAppend == null ? null : Math.max(0, used - lastAppend), scanEdits: editsAfter,
+        timedOut: used >= seconds - 0.05,
+        ...(() => {
+          const mid = gaps.filter(g => lastAppend != null && g.end <= lastAppend + 1e-6).sort((a, b) => b.len - a.len)[0];
+          return { maxMidPauseSec: firstKey == null ? null : mid ? mid.len : 0, maxMidPauseAtSec: mid ? mid.at : null };
         })(),
         samples, repetitions: repetitions(text, 3),
       });

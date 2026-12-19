@@ -418,3 +418,6 @@ svg.curve{stroke:none;width:100%;height:110px}
   .banner{padding:12px 14px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.scan-line{font-weight:700}
+.scan-line.bad{border-color:var(--bad);background:rgba(251,113,133,.12);color:var(--bad)}

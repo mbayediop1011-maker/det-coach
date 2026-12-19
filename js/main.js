@@ -212,7 +212,8 @@ function subSteps(id, consignes, block) {
       block('1 · Ce que c’est', c.format),
       block('2 · Ce que ça mesure vraiment', c.mesure),
       block('3 · La méthode', c.methode),
-      block('4 · Ton piège', c.piege, 'trap'));
+      block('4 · Ton piège', c.piege, 'trap'),
+      c.objectif_texte ? h('div', { class: 'block' }, h('div', { class: 'bt' }, '5 · Ton objectif'), h('p', { style: { margin: 0, fontWeight: 700 }, html: mdInline(c.objectif_texte) })) : null);
   }
   return out;
 }
@@ -589,6 +590,12 @@ async function historyView(filter) {
     charts.append(h('div', { class: 'chart-card' }, h('h3', {}, 'Taux d’omission au 1er passage (%)'),
       h('div', { html: lineChart({ series: [{ name: 'taux d’omission', color: '#fb7185', points: pts('omissionRate1') }], yMin: 0, unit: ' %' }) })));
   } else {
+    if (current === 'listen-and-type') {
+      charts.append(h('div', { class: 'chart-card' }, h('h3', {}, 'Mots justes (%)'),
+        h('div', { html: lineChart({ series: [{ name: 'mots justes', color: '#22d3ee', points: pts('wordsPct') }], yMin: 0, yMax: 100, unit: ' %' }) })));
+      charts.append(h('div', { class: 'chart-card' }, h('h3', {}, 'Mots-outils omis (% des mots-outils attendus)'),
+        h('div', { html: lineChart({ series: [{ name: 'mots-outils omis', color: '#fb7185', points: pts('fnMissPct') }], yMin: 0, yMax: 100, unit: ' %' }) })));
+    }
     charts.append(h('div', { class: 'chart-card' }, h('h3', {}, `${ex.name} — ${(o && o.metrique) || ex.metric}`),
       h('div', { html: lineChart({ series: [{ name: ex.metric, color: 'var(--c1)', points: pts(null) }], objective: o ? o.objectif : null, unit: '' }) })));
   }

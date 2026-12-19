@@ -22,10 +22,10 @@ Les durées suivent le guide officiel *Duolingo English Test — Scoring Guide f
 | Fill in the Blanks | 6 phrases, un mot inachevé (début donné), 20 s chacune |
 | Read and Complete | un texte, 23 mots amputés, une case par lettre, 3 min ; rapport : trous vides en tête, et pour chaque mot faux, lettres attendues contre lettres écrites (signalé quand la longueur diffère) |
 | Interactive Reading | 5 tâches enchaînées, 7 min (8 min si 7 trous ou plus) |
-| Listen and Type | 5 phrases, 3 écoutes maximum, 1 min chacune ; curseur placé dans la zone de texte seulement après l'écoute 1. Rapport : omissions par tiers de phrase, comparatifs et THAN restitué (comparatifs = occurrences de « than » dans les phrases attendues), phrases validées avec moins de trois écoutes (en rouge), erreurs de -s (oubliés / en trop), fin de phrase écrite en premier ou non (premier jet = ce qui est tapé dans les 5 s suivant la première frappe après l'écoute 1, ou au plus tard au lancement de l'écoute 2) |
-| Interactive Listening | Listen and Complete + Listen and Respond (6 min 30), puis résumé (75 s, chrono séparé) |
+| Listen and Type | 5 phrases, 3 écoutes maximum, 1 min chacune ; curseur placé dans la zone de texte seulement après l'écoute 1. Rapport : en tête « Mots-outils omis : N sur N » (articles a, an, the ; prépositions in, of, at, for, to, from, than, with ; auxiliaires have, has, had, been, was, were, do, did, will, would ; pronoms it, them, him, her, us, our, their), omissions par tiers de phrase, erreurs de -s (oubliés / en trop), phrases validées avec moins de trois écoutes (en rouge). Historique : mots justes (%) et mots-outils omis (%) |
+| Interactive Listening | Listen and Complete + Listen and Respond (6 min 30), puis résumé (75 s, chrono séparé). Rappels du résumé : moins de 32 mots, premier mot après 2 s, pause de plus de 3 s |
 | Dictée longue *(hors test)* | 10 phrases, exactement 2 écoutes imposées, saisie possible pendant l'audio, score du 1er passage séparé. Trois niveaux de longueur (voir plus bas) |
-| Write About the Photo | 3 photos, 1 min chacune |
+| Write About the Photo | 3 photos, 1 min chacune. Par photo : « Dernière frappe à N s — balayage : N s » (en rouge sous 5 s ; la dernière frappe est le dernier ajout en fin de texte, les retouches faites ensuite comptent dans le balayage), « Texte coupé en plein mot : oui / non » (oui = le chrono a interrompu la frappe moins de 1,5 s avant la fin, texte terminé sur une lettre). Rappels : pause d'écriture de 5 s ou plus (balayage exclu), « a lot of », « i » minuscule |
 | Interactive Writing | jusqu'à 30 s de lecture, 5 min, puis relance en 3 min |
 | Writing Sample | jusqu'à 30 s, puis 5 min |
 | Speak About the Photo | 20 s de préparation, 90 s de parole |

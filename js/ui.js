@@ -28,6 +28,7 @@ export function mdInline(s) {
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, '$1<em>$2</em>')
     .replace(/`(.+?)`/g, '<code>$1</code>')
+    .replace(/\n( {2,})/g, (m, sp) => '<br>' + '&emsp;'.repeat(Math.ceil(sp.length / 2)))
     .replace(/\n/g, '<br>');
 }
 

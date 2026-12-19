@@ -121,6 +121,7 @@ export async function run(ctx, items) {
   if (scenarioPlays <= 1) reminders.push(`Scénario écouté ${scenarioPlays} fois seulement (réécoutes illimitées).`);
   if (w.firstTypingSec == null) reminders.push('Résumé : rien écrit.');
   else if (w.firstTypingSec >= 2) reminders.push(`Résumé : premier mot tapé après ${fmtNum(w.firstTypingSec, 1)} s (objectif : avant 2 s).`);
+  if (w.firstTypingSec != null && w.words < 32) reminders.push(`Résumé : ${w.words} mots (objectif : 32 minimum).`);
   if (w.maxPauseSec != null && w.maxPauseSec > 3) reminders.push(`Résumé : pause d'écriture de ${fmtNum(w.maxPauseSec, 1)} s (objectif : aucune pause de plus de 3 s).`);
   return {
     durationMs: performance.now() - t0,
